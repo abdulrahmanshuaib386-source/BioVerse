@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIOVERSE | Explore Life. Understand Science.</title>
+
+<meta name="description" content="BIOVERSE is an interactive life sciences learning platform covering 23 disciplines, practical learning, scientific calculators, quizzes and research pathways.">
+
+<meta name="theme-color" content="#160d2b">
+
+<style>
+:root {
+  --bg: #10091f;
+  --surface: #1d1234;
+  --surface2: #281945;
+  --purple: #8b5cf6;
+  --purple2: #6d28d9;
+  --gold: #f5c451;
+  --gold2: #ffe29a;
+  --text: #f8f5ff;
+  --muted: #b8abc9;
+  --border: rgba(245,196,81,.2);
+  --radius: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16,9,31,.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  max-width: 1250px;
+  margin: auto;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+}
+
+.hero {
+  min-height: 560px;
+  padding: 90px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(139,92,246,.27), transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(245,196,81,.13), transparent 35%),
+    linear-gradient(135deg,#10091f,#21113e,#10091f);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(48px,9vw,100px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg,#fff,var(--gold),#d6a4ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  margin-top: 22px;
+  color: var(--gold2);
+  font-size: clamp(17px,3vw,25px);
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 20px auto 30px;
+  color: var(--muted);
+}
+
+.btn {
+  border: none;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: .25s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg,var(--gold),#ffe8a5);
+  color: #24132f;
+}
+
+.btn-secondary {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  margin-left: 8px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.stats {
+  max-width: 1100px;
+  margin: -35px auto 45px;
+  position: relative;
+  z-index: 3;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.stat strong {
+  color: var(--gold);
+  display: block;
+  font-size: 28px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 65px 5%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: clamp(27px,5vw,40px);
+}
+
+.section-title h2 span {
+  color: var(--gold);
+}
+
+.section-title p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.search-box {
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 30px;
+  color: white;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--gold);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.course-card {
+  background: linear-gradient(145deg,var(--surface),#21143b);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: var(--radius);
+  transition: .25s;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.course-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.course-card h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.course-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.stage {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.stage small {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.stage h3 {
+  margin: 8px 0;
+}
+
+.stage p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.learning-box {
+  background: linear-gradient(135deg,#251541,#17102b);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.learning-box h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.learning-list {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.learning-list div {
+  background: rgba(255,255,255,.04);
+  padding: 13px;
+  border-radius: 10px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 17px;
+}
+
+.tool-card h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.tool-card input,
+.tool-card select {
+  width: 100%;
+  padding: 11px;
+  margin: 7px 0;
+  background: #120c20;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: white;
+}
+
+.tool-card button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.result {
+  color: var(--gold);
+  margin-top: 12px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.action-btn {
+  background: var(--purple2);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 15px;
+}
+
+.action-btn:hover {
+  background: var(--purple);
+}
+
+.microbe-list {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.microbe {
+  background: var(--surface);
+  padding: 17px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+}
+
+.microbe h4 {
+  color: var(--gold);
+}
+
+.microbe p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.quiz-box {
+  background: var(--surface);
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  max-width: 750px;
+  margin: auto;
+}
+
+.quiz-box h3 {
+  margin-bottom: 18px;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin: 9px 0;
+  background: #291b43;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.quiz-option:hover {
+  border-color: var(--gold);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+  opacity: .85;
+}
+
+footer {
+  background: #0b0615;
+  border-top: 1px solid var(--border);
+  padding: 45px 5%;
+  text-align: center;
+}
+
+footer h2 {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: var(--muted);
+  margin: 10px auto;
+  max-width: 600px;
+  font-size: 13px;
+}
+
+footer .copyright {
+  margin-top: 25px;
+  font-size: 12px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.modal-content h2 {
+  color: var(--gold);
+}
+
+.modal-close {
+  float: right;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 25px;
+}
+
+.modal-content p {
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.modal-content select {
+  width: 100%;
+  margin: 15px 0;
+  padding: 12px;
+  background: #120c20;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:850px) {
+  .course-grid,
+  .tool-grid,
+  .microbe-list {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .stage-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: #160d2b;
+    padding: 20px;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 70px 6%;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .course-grid,
+  .tool-grid,
+  .stage-grid,
+  .microbe-list {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-list {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-secondary {
+    margin: 10px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#" class="logo">BIO<span>VERSE</span></a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#courses">Disciplines</a>
+      <a href="#stages">Learning Stages</a>
+      <a href="#tools">Science Tools</a>
+      <a href="#microbes">Microorganisms</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+
+    <div class="eyebrow">THE UNIVERSE OF LIFE SCIENCES</div>
+
+    <h1>BIO<span>VERSE</span></h1>
+
+    <h2>Explore Life. Understand Science. Discover Possibilities.</h2>
+
+    <p>
+      Your journey into the fascinating world of life sciences begins here.
+      Learn, explore, experiment, calculate and discover the science behind life.
+    </p>
+
+    <a href="#courses" class="btn btn-primary">Explore Disciplines →</a>
+    <a href="#stages" class="btn btn-secondary">Start Learning</a>
+
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong>23</strong>
+    <span>Life Science Disciplines</span>
+  </div>
+
+  <div class="stat">
+    <strong>06</strong>
+    <span>Learning Stages</span>
+  </div>
+
+  <div class="stat">
+    <strong>50+</strong>
+    <span>Microorganism Profiles</span>
+  </div>
+
+  <div class="stat">
+    <strong>∞</strong>
+    <span>Possibilities to Discover</span>
+  </div>
+</div>
+
+<section id="courses">
+
+  <div class="section-title">
+    <div class="eyebrow">EXPLORE THE WORLD OF SCIENCE</div>
+    <h2>23 Life Science <span>Disciplines</span></h2>
+    <p>Choose a discipline and begin your scientific journey.</p>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="search"
+      id="courseSearch"
+      placeholder="Search for a discipline..."
+      oninput="searchCourses()"
+    >
+  </div>
+
+  <div class="course-grid" id="courseGrid"></div>
+
+</section><section id="stages">
+
+  <div class="section-title">
+    <div class="eyebrow">YOUR LEARNING JOURNEY</div>
+    <h2>Six Stages of <span>Mastery</span></h2>
+    <p>From understanding the basics to advanced scientific discovery.</p>
+  </div>
+
+  <div class="stage-grid">
+
+    <div class="stage">
+      <small>STAGE 01</small>
+      <h3>🌱 Beginning</h3>
+      <p>Discover what the subject means, why it matters and how it connects to everyday life.</p>
+    </div>
+
+    <div class="stage">
+      <small>STAGE 02</small>
+      <h3>🧱 Foundation</h3>
+      <p>Learn important terms, structures, diagrams, basic functions and scientific principles.</p>
+    </div>
+
+    <div class="stage">
+      <small>STAGE 03</small>
+      <h3>📚 WAEC / JAMB</h3>
+      <p>Study secondary-school concepts, examination topics and practice questions.</p>
+    </div>
+
+    <div class="stage">
+      <small>STAGE 04</small>
+      <h3>🎓 University</h3>
+      <p>Explore undergraduate concepts from 100 level through 400 level.</p>
+    </div>
+
+    <div class="stage">
+      <small>STAGE 05</small>
+      <h3>🔬 Master's Degree</h3>
+      <p>Explore advanced concepts, scientific literature and specialized knowledge.</p>
+    </div>
+
+    <div class="stage">
+      <small>STAGE 06</small>
+      <h3>🧠 PhD / Research</h3>
+      <p>Develop research thinking, scientific investigation and advanced problem-solving skills.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="section-title">
+    <div class="eyebrow">HOW BIOVERSE WORKS</div>
+    <h2>Learn Beyond <span>Memorisation</span></h2>
+    <p>Every subject should connect knowledge with practical understanding.</p>
+  </div>
+
+  <div class="learning-box">
+
+    <h3>The BIOVERSE Learning Method</h3>
+
+    <div class="learning-list">
+      <div>01. Simple explanations anyone can understand.</div>
+      <div>02. Diagrams and real-world examples.</div>
+      <div>03. Laboratory practical guides.</div>
+      <div>04. Worked calculations and problem-solving.</div>
+      <div>05. Practice exercises and assignments.</div>
+      <div>06. Real-life applications and involvement.</div>
+      <div>07. Quizzes and knowledge assessment.</div>
+      <div>08. Progression from basic to advanced learning.</div>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="tools">
+
+  <div class="section-title">
+    <div class="eyebrow">THE SCIENTIST'S TOOLBOX</div>
+    <h2>Scientific <span>Calculators</span></h2>
+    <p>Explore useful calculations through interactive tools.</p>
+  </div>
+
+  <div class="tool-grid">
+
+    <div class="tool-card">
+      <h3>🧫 CFU/mL Calculator</h3>
+      <p>Estimate colony-forming units per millilitre.</p>
+
+      <input id="colonies" type="number" placeholder="Number of colonies">
+      <input id="dilution" type="number" placeholder="Dilution fraction (e.g. 0.001)">
+      <input id="volume" type="number" placeholder="Volume plated (mL)">
+
+      <button class="action-btn" onclick="calculateCFU()">Calculate CFU/mL</button>
+      <div class="result" id="cfuResult"></div>
+    </div>
+
+    <div class="tool-card">
+      <h3>⚗️ Molarity Calculator</h3>
+      <p>Calculate concentration in moles per litre.</p>
+
+      <input id="moles" type="number" placeholder="Number of moles">
+      <input id="litres" type="number" placeholder="Volume in litres">
+
+      <button class="action-btn" onclick="calculateMolarity()">Calculate Molarity</button>
+      <div class="result" id="molarityResult"></div>
+    </div>
+
+    <div class="tool-card">
+      <h3>🧬 Dilution Calculator</h3>
+      <p>Use the dilution equation C₁V₁ = C₂V₂.</p>
+
+      <input id="c1" type="number" placeholder="Initial concentration (C1)">
+      <input id="v1" type="number" placeholder="Initial volume (V1)">
+      <input id="c2" type="number" placeholder="Final concentration (C2)">
+
+      <button class="action-btn" onclick="calculateDilution()">Calculate Final Volume</button>
+      <div class="result" id="dilutionResult"></div>
+    </div>
+
+    <div class="tool-card">
+      <h3>🧍 BMI Calculator</h3>
+      <p>Calculate Body Mass Index for educational purposes.</p>
+
+      <input id="weight" type="number" placeholder="Weight in kg">
+      <input id="height" type="number" placeholder="Height in metres">
+
+      <button class="action-btn" onclick="calculateBMI()">Calculate BMI</button>
+      <div class="result" id="bmiResult"></div>
+    </div>
+
+    <div class="tool-card">
+      <h3>🌱 Germination Calculator</h3>
+      <p>Calculate seed germination percentage.</p>
+
+      <input id="germinated" type="number" placeholder="Seeds germinated">
+      <input id="totalSeeds" type="number" placeholder="Total seeds planted">
+
+      <button class="action-btn" onclick="calculateGermination()">Calculate Percentage</button>
+      <div class="result" id="germResult"></div>
+    </div>
+
+    <div class="tool-card">
+      <h3>📈 Population Growth</h3>
+      <p>Estimate population after a number of generations.</p>
+
+      <input id="initialPop" type="number" placeholder="Initial population">
+      <input id="generations" type="number" placeholder="Number of generations">
+
+      <button class="action-btn" onclick="calculateGrowth()">Calculate Growth</button>
+      <div class="result" id="growthResult"></div>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="microbes">
+
+  <div class="section-title">
+    <div class="eyebrow">THE MICROSCOPIC WORLD</div>
+    <h2>Microorganism <span>Explorer</span></h2>
+    <p>Explore examples of bacteria, viruses, fungi and protozoa.</p>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="search"
+      id="microbeSearch"
+      placeholder="Search microorganisms..."
+      oninput="searchMicrobes()"
+    >
+  </div>
+
+  <div class="microbe-list" id="microbeList"></div>
+
+</section>
+
+<section id="quiz">
+
+  <div class="section-title">
+    <div class="eyebrow">TEST YOUR UNDERSTANDING</div>
+    <h2>Knowledge <span>Challenge</span></h2>
+    <p>Answer scientific questions and check your understanding.</p>
+  </div>
+
+  <div class="quiz-box">
+
+    <div id="quizProgress">Question 1</div>
+
+    <h3 id="questionText"></h3>
+
+    <div id="quizOptions"></div>
+
+    <div class="result" id="quizFeedback"></div>
+
+    <button
+      class="action-btn"
+      id="nextQuestion"
+      onclick="nextQuestion()"
+      style="display:none"
+    >Next Question →</button>
+
+    <div class="result" id="quizScore"></div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="section-title">
+    <div class="eyebrow">YOUR FUTURE STARTS HERE</div>
+    <h2>Where Can Life Sciences <span>Take You?</span></h2>
+    <p>Explore the possibilities that scientific knowledge can unlock.</p>
+  </div>
+
+  <div class="stage-grid">
+
+    <div class="stage">
+      <h3>🏥 Healthcare</h3>
+      <p>Medicine, medical laboratory science, public health and clinical research.</p>
+    </div>
+
+    <div class="stage">
+      <h3>🧬 Biotechnology</h3>
+      <p>Genetic engineering, molecular research and pharmaceutical development.</p>
+    </div>
+
+    <div class="stage">
+      <h3>🌍 Environment</h3>
+      <p>Ecology, conservation, environmental monitoring and sustainability.</p>
+    </div>
+
+    <div class="stage">
+      <h3>🌾 Agriculture</h3>
+      <p>Crop science, animal science, food production and agricultural research.</p>
+    </div>
+
+    <div class="stage">
+      <h3>🔬 Research</h3>
+      <p>Scientific investigation, academic research and postgraduate studies.</p>
+    </div>
+
+    <div class="stage">
+      <h3>💻 Bioinformatics</h3>
+      <p>Biological data, computational biology and scientific technology.</p>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <h2>BIOVERSE</h2>
+
+  <p>
+    Explore Life. Understand Science. Discover Possibilities.
+  </p>
+
+  <p>
+    A learning environment dedicated to making life sciences
+    understandable, practical and accessible.
+  </p>
+
+  <p class="copyright">
+    © <span id="year"></span> BIOVERSE. All rights reserved.
+  </p>
+</footer>
+
+<div class="modal" id="courseModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <h2 id="modalTitle"></h2>
+
+    <p id="modalDescription"></p>
+
+    <label for="stageSelect">Choose your learning stage:</label>
+
+    <select id="stageSelect" onchange="showStage()">
+      <option value="0">Stage 1 — Beginning</option>
+      <option value="1">Stage 2 — Foundation</option>
+      <option value="2">Stage 3 — WAEC / JAMB</option>
+      <option value="3">Stage 4 — University</option>
+      <option value="4">Stage 5 — Master's Degree</option>
+      <option value="5">Stage 6 — PhD / Research</option>
+    </select>
+
+    <div id="stageContent"></div>
+  </div>
+</div><script>
+
+// ======================================
+// BIOVERSE COURSE DATABASE
+// ======================================
+
+const courses = [
+  ["🦠","Microbiology","The study of microorganisms, including bacteria, viruses, fungi and protozoa."],
+  ["🧪","Biochemistry","The chemical processes and molecules that make life possible."],
+  ["🧬","Molecular Biology & Genetics","DNA, RNA, genes, heredity and molecular mechanisms."],
+  ["🫀","Anatomy","The structures and organisation of the human body."],
+  ["❤️","Physiology","How living organisms and their body systems function."],
+  ["🛡️","Immunology","The immune system and how the body defends itself."],
+  ["💊","Pharmacology","The study of drugs and their interactions with living systems."],
+  ["🔬","Pathology & Medical Laboratory Science","Disease processes, laboratory diagnosis and medical investigations."],
+  ["🌿","Botany & Plant Science","Plant structures, growth, reproduction and classification."],
+  ["🐾","Zoology & Animal Science","Animal biology, behaviour, structures and diversity."],
+  ["🔍","Cell Biology","The structure, function and activities of cells."],
+  ["🧫","Virology","Viruses, their structures, replication and interactions with hosts."],
+  ["🍄","Mycology","Fungi, their diversity, biology and applications."],
+  ["🪱","Parasitology","Parasites, their hosts, life cycles and associated diseases."],
+  ["🧬","Biotechnology","Using biological systems and organisms to develop useful products."],
+  ["💻","Bioinformatics","Computational methods for analysing biological information."],
+  ["🌍","Environmental Science & Ecology","Organisms, ecosystems and their environments."],
+  ["🥗","Food Science & Nutrition","Food composition, safety, processing and human nutrition."],
+  ["🌾","Agricultural Science","Scientific principles behind agriculture and food production."],
+  ["🌊","Marine Biology","Marine organisms and life in aquatic environments."],
+  ["🕵️","Forensic Science","Scientific methods used in criminal and legal investigations."],
+  ["🏥","Public Health & Epidemiology","Health patterns, disease prevention and population health."],
+  ["🧍","Human Biology & Nursing Science","Human health, body systems, care and clinical principles."]
+];
+
+const stages = [
+  "Understand what the discipline means. Explore why it matters and connect it to everyday life.",
+  "Learn essential terms, diagrams, structures, functions and foundational scientific principles.",
+  "Study the relevant WAEC and JAMB syllabus, examination concepts and practice questions.",
+  "Explore undergraduate topics, laboratory methods, calculations and scientific applications.",
+  "Explore advanced theories, scientific literature, research methods and specialised knowledge.",
+  "Investigate research questions, analyse evidence and explore advanced scientific discoveries."
+];
+
+function renderCourses(data = courses) {
+  const grid = document.getElementById("courseGrid");
+  grid.innerHTML = "";
+
+  data.forEach(course => {
+    const card = document.createElement("div");
+    card.className = "course-card";
+
+    card.innerHTML = `
+      <div class="course-icon">${course[0]}</div>
+      <h3>${course[1]}</h3>
+      <p>${course[2]}</p>
+      <span class="card-link">Explore discipline →</span>
+    `;
+
+    card.addEventListener("click", () => openCourse(course));
+    grid.appendChild(card);
+  });
+}
+
+function searchCourses() {
+  const term = document.getElementById("courseSearch").value.toLowerCase();
+
+  renderCourses(courses.filter(course =>
+    course.join(" ").toLowerCase().includes(term)
+  ));
+}
+
+// ======================================
+// COURSE LEARNING MODAL
+// ======================================
+
+let selectedCourse = null;
+
+function openCourse(course) {
+  selectedCourse = course;
+
+  document.getElementById("modalTitle").textContent =
+    course[0] + " " + course[1];
+
+  document.getElementById("modalDescription").textContent =
+    course[2];
+
+  document.getElementById("stageSelect").value = "0";
+
+  showStage();
+
+  document.getElementById("courseModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("courseModal").style.display = "none";
+}
+
+function showStage() {
+  const index = Number(document.getElementById("stageSelect").value);
+
+  const stageNames = [
+    "Beginning",
+    "Foundation",
+    "WAEC / JAMB",
+    "University",
+    "Master's Degree",
+    "PhD / Research"
+  ];
+
+  document.getElementById("stageContent").innerHTML = `
+    <h3 style="color:var(--gold);margin-top:15px">
+      ${stageNames[index]}
+    </h3>
+
+    <p>${stages[index]}</p>
+
+    <p><strong>Learning focus:</strong> ${selectedCourse[1]}.</p>
+
+    <p>
+      Use this stage as a guide for your study, revision
+      and further exploration.
+    </p>
+  `;
+}
+
+// ======================================
+// MOBILE NAVIGATION
+// ======================================
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+// ======================================
+// SCIENTIFIC CALCULATORS
+// ======================================
+
+function calculateCFU() {
+  const c = Number(document.getElementById("colonies").value);
+  const d = Number(document.getElementById("dilution").value);
+  const v = Number(document.getElementById("volume").value);
+
+  const result = document.getElementById("cfuResult");
+
+  if (
+    c < 0 || d <= 0 || d > 1 || v <= 0 ||
+    !Number.isFinite(c+d+v)
+  ) {
+    result.textContent = "Enter valid values and a dilution fraction no greater than 1.";
+    return;
+  }
+
+  result.textContent =
+    `CFU/mL = ${(c/(d*v)).toExponential(3)}`;
+}
+
+function calculateMolarity() {
+  const m = Number(document.getElementById("moles").value);
+  const v = Number(document.getElementById("litres").value);
+
+  const result = document.getElementById("molarityResult");
+
+  if (m < 0 || v <= 0 || !Number.isFinite(m+v)) {
+    result.textContent = "Enter valid values.";
+    return;
+  }
+
+  result.textContent =
+    `Molarity = ${(m/v).toFixed(4)} mol/L`;
+}
+
+function calculateDilution() {
+  const c1 = Number(document.getElementById("c1").value);
+  const v1 = Number(document.getElementById("v1").value);
+  const c2 = Number(document.getElementById("c2").value);
+
+  const result = document.getElementById("dilutionResult");
+
+  if (
+    c1 <= 0 || v1 <= 0 || c2 <= 0 ||
+    c2 > c1 || !Number.isFinite(c1+v1+c2)
+  ) {
+    result.textContent = "Enter valid values. Final concentration must not exceed initial concentration.";
+    return;
+  }
+
+  result.textContent =
+    `Final volume = ${(c1*v1/c2).toFixed(4)} (same volume unit as V1)`;
+}
+
+function calculateBMI() {
+  const w = Number(document.getElementById("weight").value);
+  const h = Number(document.getElementById("height").value);
+
+  const result = document.getElementById("bmiResult");
+
+  if (w <= 0 || h <= 0 || !Number.isFinite(w+h)) {
+    result.textContent = "Enter valid weight and height.";
+    return;
+  }
+
+  const bmi = w/(h*h);
+
+  result.textContent =
+    `BMI = ${bmi.toFixed(2)}. Educational estimate only.`;
+}
+
+function calculateGermination() {
+  const g = Number(document.getElementById("germinated").value);
+  const t = Number(document.getElementById("totalSeeds").value);
+
+  const result = document.getElementById("germResult");
+
+  if (
+    g < 0 || t <= 0 || g > t ||
+    !Number.isFinite(g+t)
+  ) {
+    result.textContent = "Enter valid seed counts.";
+    return;
+  }
+
+  result.textContent =
+    `Germination = ${(g/t*100).toFixed(2)}%`;
+}
+
+function calculateGrowth() {
+  const n = Number(document.getElementById("initialPop").value);
+  const g = Number(document.getElementById("generations").value);
+
+  const result = document.getElementById("growthResult");
+
+  if (
+    n <= 0 || g < 0 || !Number.isInteger(g) ||
+    !Number.isFinite(n+g)
+  ) {
+    result.textContent = "Enter a positive population and a non-negative whole number of generations.";
+    return;
+  }
+
+  result.textContent =
+    `Population = ${(n*Math.pow(2,g)).toExponential(3)} (assuming doubling each generation).`;
+}
+
+// ======================================
+// MICROORGANISM DATABASE
+// ======================================
+
+const microbes = [
+  ["Escherichia coli","Bacteria","Common intestinal bacterium; some strains cause disease."],
+  ["Staphylococcus aureus","Bacteria","Can cause skin infections and other illnesses."],
+  ["Bacillus subtilis","Bacteria","A soil bacterium used in research and biotechnology."],
+  ["Salmonella enterica","Bacteria","A bacterium associated with foodborne illness."],
+  ["Vibrio cholerae","Bacteria","The bacterium responsible for cholera."],
+  ["Mycobacterium tuberculosis","Bacteria","The organism responsible for tuberculosis."],
+  ["Lactobacillus acidophilus","Bacteria","A bacterium associated with fermented foods and the human microbiome."],
+  ["Streptococcus pneumoniae","Bacteria","Can cause pneumonia and other infections."],
+  ["Neisseria meningitidis","Bacteria","Can cause meningitis."],
+  ["Clostridium tetani","Bacteria","Produces the toxin responsible for tetanus."],
+  ["Bacillus anthracis","Bacteria","The bacterium that causes anthrax."],
+  ["Helicobacter pylori","Bacteria","Associated with stomach ulcers and gastritis."],
+  ["Pseudomonas aeruginosa","Bacteria","An opportunistic bacterium found in many environments."],
+  ["Klebsiella pneumoniae","Bacteria","Can cause pneumonia and other infections."],
+  ["Shigella dysenteriae","Bacteria","Can cause bacterial dysentery."],
+  ["Candida albicans","Fungi","A yeast that can cause candidiasis."],
+  ["Saccharomyces cerevisiae","Fungi","Yeast used in baking and fermentation."],
+  ["Aspergillus niger","Fungi","A fungus used in industrial enzyme and acid production."],
+  ["Penicillium chrysogenum","Fungi","A fungus historically important in penicillin production."],
+  ["Rhizopus stolonifer","Fungi","A common bread mould."],
+  ["Cryptococcus neoformans","Fungi","An environmental yeast that can cause serious infection."],
+  ["Trichophyton rubrum","Fungi","A fungus associated with athlete's foot and ringworm."],
+  ["Plasmodium falciparum","Protozoa","A parasite responsible for severe malaria."],
+  ["Entamoeba histolytica","Protozoa","Can cause amoebic dysentery."],
+  ["Giardia duodenalis","Protozoa","Can cause intestinal giardiasis."],
+  ["Trypanosoma brucei","Protozoa","Causes African sleeping sickness."],
+  ["Leishmania donovani","Protozoa","Causes visceral leishmaniasis."],
+  ["Paramecium caudatum","Protozoa","A freshwater ciliate."],
+  ["Amoeba proteus","Protozoa","A free-living amoeba."],
+  ["Toxoplasma gondii","Protozoa","A parasite that causes toxoplasmosis."],
+  ["Human Immunodeficiency Virus","Virus","The virus that causes HIV infection."],
+  ["Influenza A virus","Virus","Causes seasonal influenza."],
+  ["SARS-CoV-2","Virus","The virus responsible for COVID-19."],
+  ["Hepatitis B virus","Virus","Infects the liver and can cause chronic disease."],
+  ["Hepatitis C virus","Virus","Can cause chronic liver infection."],
+  ["Rabies virus","Virus","Causes rabies, a serious disease affecting the nervous system."],
+  ["Poliovirus","Virus","Can cause poliomyelitis."],
+  ["Measles virus","Virus","Causes measles."],
+  ["Dengue virus","Virus","Transmitted by infected mosquitoes."],
+  ["Ebola virus","Virus","Can cause severe viral haemorrhagic disease."],
+  ["Rotavirus","Virus","An important cause of severe diarrhoeal disease in children."],
+  ["Human papillomavirus","Virus","A group of viruses associated with warts and certain cancers."],
+  ["Varicella-zoster virus","Virus","Causes chickenpox and shingles."],
+  ["Adenovirus","Virus","Can cause respiratory and other infections."],
+  ["Norovirus","Virus","A common cause of viral gastroenteritis."],
+  ["Chlamydia trachomatis","Bacteria","Can cause trachoma and sexually transmitted infections."],
+  ["Treponema pallidum","Bacteria","Causes syphilis."],
+  ["Yersinia pestis","Bacteria","Causes plague."],
+  ["Micrococcus luteus","Bacteria","A bacterium commonly found on skin and in the environment."],
+  ["Anabaena","Cyanobacteria","A photosynthetic microorganism capable of nitrogen fixation."],
+  ["Chlorella","Algae","A microscopic green alga used in research."]
+];
+
+function renderMicrobes(data = microbes) {
+  const list = document.getElementById("microbeList");
+
+  list.innerHTML = "";
+
+  data.forEach(m => {
+    const card = document.createElement("div");
+    card.className = "microbe";
+
+    const name = document.createElement("h4");
+    name.textContent = m[0];
+
+    const type = document.createElement("small");
+    type.textContent = m[1];
+
+    const description = document.createElement("p");
+    description.textContent = m[2];
+
+    card.append(name,type,description);
+
+    list.appendChild(card);
+  });
+}
+
+function searchMicrobes() {
+  const term =
+    document.getElementById("microbeSearch").value.toLowerCase();
+
+  renderMicrobes(microbes.filter(m =>
+    m.join(" ").toLowerCase().includes(term)
+  ));
+}
+
+// ======================================
+// BIOVERSE KNOWLEDGE QUIZ
+// ======================================
+
+const questions = [
+  {
+    q: "What is the basic structural and functional unit of life?",
+    a: ["Tissue","Cell","Organ","Atom"],
+    c: 1
+  },
+  {
+    q: "Which molecule stores hereditary information?",
+    a: ["ATP","Glucose","DNA","Water"],
+    c: 2
+  },
+  {
+    q: "Which organelle is primarily responsible for ATP production?",
+    a: ["Ribosome","Mitochondrion","Nucleus","Golgi apparatus"],
+    c: 1
+  },
+  {
+    q: "Which scientist is associated with the theory of evolution by natural selection?",
+    a: ["Charles Darwin","Isaac Newton","Louis Pasteur","Gregor Mendel"],
+    c: 0
+  },
+  {
+    q: "Which instrument is commonly used to observe microorganisms?",
+    a: ["Telescope","Microscope","Barometer","Thermometer"],
+    c: 1
+  },
+  {
+    q: "Which kingdom includes mushrooms?",
+    a: ["Plantae","Animalia","Fungi","Protista"],
+    c: 2
+  },
+  {
+    q: "What is the main function of red blood cells?",
+    a: ["Fight infection","Transport oxygen","Produce hormones","Digest food"],
+    c: 1
+  },
+  {
+    q: "Which process allows green plants to make glucose using light energy?",
+    a: ["Respiration","Fermentation","Photosynthesis","Transpiration"],
+    c: 2
+  },
+  {
+    q: "Which blood cells are primarily involved in immune defence?",
+    a: ["Red blood cells","White blood cells","Platelets","None"],
+    c: 1
+  },
+  {
+    q: "What is the study of fungi called?",
+    a: ["Virology","Mycology","Ecology","Anatomy"],
+    c: 1
+  },
+  {
+    q: "Which microorganism causes malaria?",
+    a: ["Plasmodium","E. coli","Candida","Influenza virus"],
+    c: 0
+  },
+  {
+    q: "What is the usual pH of pure water at room temperature?",
+    a: ["2","5","7","12"],
+    c: 2
+  },
+  {
+    q: "Which organ pumps blood around the human body?",
+    a: ["Liver","Heart","Lung","Kidney"],
+    c: 1
+  },
+  {
+    q: "What is the full meaning of PCR?",
+    a: ["Protein Cell Reaction","Polymerase Chain Reaction","Primary Chemical Reaction","Partial Cell Replication"],
+    c: 1
+  },
+  {
+    q: "Which scientist is known for foundational work on inheritance?",
+    a: ["Gregor Mendel","Robert Hooke","Alexander Fleming","Edward Jenner"],
+    c: 0
+  },
+  {
+    q: "Which gas is released during photosynthesis?",
+    a: ["Carbon dioxide","Nitrogen","Oxygen","Hydrogen"],
+    c: 2
+  },
+  {
+    q: "Which structure controls what enters and leaves a cell?",
+    a: ["Cell membrane","Nucleus","Ribosome","Chromosome"],
+    c: 0
+  },
+  {
+    q: "What is the study of parasites called?",
+    a: ["Parasitology","Botany","Mycology","Histology"],
+    c: 0
+  },
+  {
+    q: "Which vitamin is produced in the skin with sufficient sunlight exposure?",
+    a: ["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],
+    c: 3
+  },
+  {
+    q: "Which branch studies the relationship between organisms and their environment?",
+    a: ["Ecology","Anatomy","Pharmacology","Genetics"],
+    c: 0
+  }
+];
+
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[questionIndex];
+
+  document.getElementById("quizProgress").textContent =
+    `Question ${questionIndex+1} of ${questions.length}`;
+
+  document.getElementById("questionText").textContent = q.q;
+
+  document.getElementById("quizFeedback").textContent = "";
+
+  document.getElementById("quizScore").textContent = "";
+
+  document.getElementById("nextQuestion").style.display = "none";
+
+  const options = document.getElementById("quizOptions");
+
+  options.innerHTML = "";
+
+  answered = false;
+
+  q.a.forEach((answer,index) => {
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+    button.textContent = answer;
+
+    button.onclick = () => checkAnswer(index);
+
+    options.appendChild(button);
+  });
+}
+
+function checkAnswer(index) {
+  if (answered) return;
+
+  answered = true;
+
+  const q = questions[questionIndex];
+
+  const buttons = document.querySelectorAll(".quiz-option");
+
+  buttons.forEach(button => button.disabled = true);
+
+  if (index === q.c) {
+    score++;
+
+    document.getElementById("quizFeedback").textContent =
+      "Correct! Well done.";
+  } else {
+    document.getElementById("quizFeedback").textContent =
+      `Not quite. Correct answer: ${q.a[q.c]}`;
+  }
+
+  document.getElementById("nextQuestion").style.display = "block";
+
+  if (questionIndex === questions.length-1) {
+    document.getElementById("nextQuestion").textContent = "View Results";
+  }
+}
+
+function nextQuestion() {
+  questionIndex++;
+
+  if (questionIndex >= questions.length) {
+    document.getElementById("quizProgress").textContent = "Quiz completed!";
+
+    document.getElementById("questionText").textContent =
+      "You have completed the BIOVERSE knowledge challenge.";
+
+    document.getElementById("quizOptions").innerHTML = "";
+
+    document.getElementById("quizFeedback").textContent = "";
+
+    document.getElementById("nextQuestion").style.display = "none";
+
+    document.getElementById("quizScore").textContent =
+      `Your score: ${score} out of ${questions.length}`;
+
+    return;
+  }
+
+  renderQuestion();
+}
+
+// ======================================
+// INITIALISE BIOVERSE
+// ======================================
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderCourses();
+renderMicrobes();
+renderQuestion();
+
+</script>
+
+</body>
+</html>
