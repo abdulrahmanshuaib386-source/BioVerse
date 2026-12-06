@@ -1,0 +1,160 @@
+.progress-card {
+  background: #ffffff;
+  border: 1px solid #e7eee9;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 4px 18px rgba(20, 80, 55, 0.04);
+  width: 100%;
+}
+
+.progress-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.progress-card-header h3 {
+  color: #173d30;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.progress-card-header p {
+  color: #84948b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.progress-trend-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e9f7f0;
+  color: #15966d;
+}
+
+.progress-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.progress-percentage {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.progress-percentage strong {
+  color: #173d30;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.progress-percentage span {
+  color: #84948b;
+  font-size: 13px;
+}
+
+.progress-circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.progress-circle-inner {
+  width: 72px;
+  height: 72px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.progress-circle-inner span {
+  color: #15966d;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 9px;
+  background: #e8f1ec;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #15966d;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.progress-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.progress-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.progress-stat-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eff8f3;
+  color: #15966d;
+}
+
+.progress-stat div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.progress-stat strong {
+  color: #173d30;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.progress-stat small {
+  color: #84948b;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .progress-card {
+    padding: 18px;
+  }
+
+  .progress-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .progress-stat small {
+    font-size: 11px;
+  }
+}
