@@ -1,0 +1,208 @@
+export const courses = [
+  {
+    id: "introductory-microbiology",
+    title: "Introduction to Microbiology",
+    disciplineId: "microbiology",
+    level: "Beginner",
+    educationLevel: "100 Level",
+    duration: "8 weeks",
+    lessons: 12,
+    description:
+      "An introduction to microorganisms, their characteristics, classification, structure and importance.",
+    objectives: [
+      "Define microbiology and explain its scope.",
+      "Identify major groups of microorganisms.",
+      "Explain basic microbial cell structures.",
+      "Describe the importance of microorganisms.",
+    ],
+  },
+  {
+    id: "general-microbiology",
+    title: "General Microbiology",
+    disciplineId: "microbiology",
+    level: "Intermediate",
+    educationLevel: "200 Level",
+    duration: "10 weeks",
+    lessons: 16,
+    description:
+      "Explore microbial growth, metabolism, genetics, classification and interactions with the environment.",
+    objectives: [
+      "Explain microbial growth and reproduction.",
+      "Describe microbial metabolism.",
+      "Understand microbial genetics.",
+      "Discuss microbial interactions.",
+    ],
+  },
+  {
+    id: "medical-microbiology",
+    title: "Medical Microbiology",
+    disciplineId: "microbiology",
+    level: "Advanced",
+    educationLevel: "300 Level",
+    duration: "12 weeks",
+    lessons: 18,
+    description:
+      "Study disease-causing microorganisms, host interactions, laboratory diagnosis and prevention.",
+    objectives: [
+      "Identify medically important microorganisms.",
+      "Explain mechanisms of microbial pathogenesis.",
+      "Understand diagnostic microbiology.",
+      "Discuss infection prevention and control.",
+    ],
+  },
+  {
+    id: "introductory-biochemistry",
+    title: "Introduction to Biochemistry",
+    disciplineId: "biochemistry",
+    level: "Beginner",
+    educationLevel: "100 Level",
+    duration: "8 weeks",
+    lessons: 12,
+    description:
+      "Learn the chemical foundations of life, biomolecules and their biological functions.",
+    objectives: [
+      "Identify major biological molecules.",
+      "Explain the properties of water in living systems.",
+      "Describe basic biochemical reactions.",
+      "Understand the importance of enzymes.",
+    ],
+  },
+  {
+    id: "metabolic-biochemistry",
+    title: "Metabolic Biochemistry",
+    disciplineId: "biochemistry",
+    level: "Advanced",
+    educationLevel: "300 Level",
+    duration: "12 weeks",
+    lessons: 18,
+    description:
+      "Explore the major metabolic pathways involved in energy production and cellular regulation.",
+    objectives: [
+      "Explain glycolysis and the citric acid cycle.",
+      "Understand oxidative phosphorylation.",
+      "Describe lipid and amino acid metabolism.",
+      "Explain metabolic regulation.",
+    ],
+  },
+  {
+    id: "plant-biology",
+    title: "Fundamentals of Plant Biology",
+    disciplineId: "botany",
+    level: "Beginner",
+    educationLevel: "100 Level",
+    duration: "8 weeks",
+    lessons: 12,
+    description:
+      "Explore plant structure, classification, reproduction and fundamental physiological processes.",
+    objectives: [
+      "Identify major plant structures.",
+      "Explain plant classification.",
+      "Describe photosynthesis.",
+      "Understand plant reproduction.",
+    ],
+  },
+  {
+    id: "animal-diversity",
+    title: "Animal Diversity and Classification",
+    disciplineId: "zoology",
+    level: "Beginner",
+    educationLevel: "100 Level",
+    duration: "8 weeks",
+    lessons: 12,
+    description:
+      "Understand animal diversity, classification, evolutionary relationships and biological organisation.",
+    objectives: [
+      "Explain animal classification.",
+      "Identify major animal groups.",
+      "Compare animal body plans.",
+      "Understand evolutionary relationships.",
+    ],
+  },
+  {
+    id: "principles-of-genetics",
+    title: "Principles of Genetics",
+    disciplineId: "genetics",
+    level: "Intermediate",
+    educationLevel: "200 Level",
+    duration: "10 weeks",
+    lessons: 15,
+    description:
+      "Study inheritance, Mendelian principles, chromosomes, genes and genetic variation.",
+    objectives: [
+      "Explain Mendel's laws of inheritance.",
+      "Solve genetic crosses.",
+      "Describe chromosome structure.",
+      "Explain genetic variation.",
+    ],
+  },
+  {
+    id: "cellular-molecular-biology",
+    title: "Cellular and Molecular Biology",
+    disciplineId: "cell-biology",
+    level: "Intermediate",
+    educationLevel: "200 Level",
+    duration: "10 weeks",
+    lessons: 15,
+    description:
+      "Explore cellular organisation, organelles, membranes and molecular processes.",
+    objectives: [
+      "Explain cell theory.",
+      "Identify cellular organelles.",
+      "Describe membrane transport.",
+      "Understand cell division.",
+    ],
+  },
+  {
+    id: "ecological-principles",
+    title: "Principles of Ecology",
+    disciplineId: "ecology",
+    level: "Beginner",
+    educationLevel: "100 Level",
+    duration: "8 weeks",
+    lessons: 12,
+    description:
+      "Understand ecosystems, populations, communities and interactions among organisms.",
+    objectives: [
+      "Define fundamental ecological terms.",
+      "Explain food chains and food webs.",
+      "Describe energy flow in ecosystems.",
+      "Understand population dynamics.",
+    ],
+  },
+  {
+    id: "immunological-principles",
+    title: "Fundamentals of Immunology",
+    disciplineId: "immunology",
+    level: "Advanced",
+    educationLevel: "300 Level",
+    duration: "10 weeks",
+    lessons: 15,
+    description:
+      "Study immune system components, immune responses, antibodies and immune regulation.",
+    objectives: [
+      "Differentiate innate and adaptive immunity.",
+      "Explain antigen-antibody interactions.",
+      "Describe immune cells.",
+      "Understand immune memory.",
+    ],
+  },
+  {
+    id: "introduction-to-bioinformatics",
+    title: "Introduction to Bioinformatics",
+    disciplineId: "bioinformatics",
+    level: "Intermediate",
+    educationLevel: "200 Level",
+    duration: "10 weeks",
+    lessons: 15,
+    description:
+      "Discover how computational approaches are used to analyse biological data.",
+    objectives: [
+      "Understand biological databases.",
+      "Explore DNA sequence analysis.",
+      "Explain basic sequence alignment.",
+      "Interpret biological data.",
+    ],
+  },
+];
+
+export default courses;
