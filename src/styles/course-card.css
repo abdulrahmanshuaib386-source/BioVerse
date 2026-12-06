@@ -1,0 +1,152 @@
+.course-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e7eee9;
+  border-radius: 18px;
+  padding: 22px;
+  min-height: 310px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(20, 80, 55, 0.08);
+}
+
+.course-card:focus-visible {
+  outline: 3px solid #15966d;
+  outline-offset: 3px;
+}
+
+.course-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.course-discipline {
+  background: #eff8f3;
+  color: #15966d;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.course-arrow {
+  color: #9aaba1;
+  transition: transform 0.2s ease;
+}
+
+.course-card:hover .course-arrow {
+  transform: translate(3px, -3px);
+}
+
+.course-card-body {
+  flex: 1;
+}
+
+.course-card-body h3 {
+  color: #173d30;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 9px;
+  font-weight: 700;
+}
+
+.course-card-body p {
+  color: #84948b;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.course-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 17px 0;
+  margin-top: 12px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.course-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #84948b;
+  font-size: 11px;
+}
+
+.course-card-meta svg {
+  color: #15966d;
+}
+
+.course-card-instructor {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  font-size: 11px;
+}
+
+.course-card-instructor span {
+  color: #929d96;
+}
+
+.course-card-instructor strong {
+  color: #456456;
+  text-align: right;
+}
+
+.course-progress-section {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.course-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 11px;
+}
+
+.course-progress-label span {
+  color: #84948b;
+}
+
+.course-progress-label strong {
+  color: #15966d;
+}
+
+.course-progress-track {
+  width: 100%;
+  height: 7px;
+  background: #e8f1ec;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.course-progress-fill {
+  height: 100%;
+  background: #15966d;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 600px) {
+  .course-card {
+    padding: 18px;
+  }
+
+  .course-card-body h3 {
+    font-size: 16px;
+  }
+
+  .course-card-meta {
+    gap: 9px;
+  }
+}
