@@ -1,0 +1,133 @@
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(15, 35, 26, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.confirmation-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: confirmation-appear 0.2s ease;
+}
+
+@keyframes confirmation-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.confirmation-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #f3f6f4;
+  color: #84948b;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.confirmation-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 5px auto 20px;
+  border-radius: 18px;
+}
+
+.confirmation-danger {
+  background: #fff0ed;
+  color: #d9534f;
+}
+
+.confirmation-success {
+  background: #e9f7f0;
+  color: #15966d;
+}
+
+.confirmation-modal h2 {
+  color: #173d30;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.confirmation-modal > p {
+  color: #84948b;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 auto 25px;
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.confirmation-actions button {
+  flex: 1;
+  min-height: 44px;
+  padding: 11px 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.confirmation-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.confirmation-cancel {
+  background: #f0f4f1;
+  color: #456456;
+}
+
+.submit-danger {
+  background: #d9534f;
+  color: #ffffff;
+}
+
+.submit-success {
+  background: #15966d;
+  color: #ffffff;
+}
+
+.confirmation-actions button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .confirmation-modal {
+    padding: 26px 20px;
+  }
+
+  .confirmation-modal h2 {
+    font-size: 19px;
+  }
+}
