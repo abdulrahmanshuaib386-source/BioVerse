@@ -1,0 +1,151 @@
+export const achievements = [
+  {
+    id: "first-step",
+    title: "First Step",
+    description: "Complete your first lesson on BIOVERSE.",
+    icon: "Footprints",
+    category: "Learning",
+    points: 10,
+    requirement: {
+      type: "completed_lessons",
+      target: 1,
+    },
+  },
+  {
+    id: "curious-mind",
+    title: "Curious Mind",
+    description: "Complete five lessons.",
+    icon: "Lightbulb",
+    category: "Learning",
+    points: 25,
+    requirement: {
+      type: "completed_lessons",
+      target: 5,
+    },
+  },
+  {
+    id: "knowledge-seeker",
+    title: "Knowledge Seeker",
+    description: "Complete twenty lessons.",
+    icon: "BookOpen",
+    category: "Learning",
+    points: 50,
+    requirement: {
+      type: "completed_lessons",
+      target: 20,
+    },
+  },
+  {
+    id: "course-finisher",
+    title: "Course Finisher",
+    description: "Complete your first course.",
+    icon: "GraduationCap",
+    category: "Courses",
+    points: 75,
+    requirement: {
+      type: "completed_courses",
+      target: 1,
+    },
+  },
+  {
+    id: "academic-explorer",
+    title: "Academic Explorer",
+    description: "Enrol in five different courses.",
+    icon: "Compass",
+    category: "Courses",
+    points: 50,
+    requirement: {
+      type: "enrolled_courses",
+      target: 5,
+    },
+  },
+  {
+    id: "science-explorer",
+    title: "Science Explorer",
+    description: "Explore five different scientific disciplines.",
+    icon: "Microscope",
+    category: "Discovery",
+    points: 50,
+    requirement: {
+      type: "explored_disciplines",
+      target: 5,
+    },
+  },
+  {
+    id: "laboratory-researcher",
+    title: "Laboratory Researcher",
+    description: "Complete your first virtual laboratory practical.",
+    icon: "FlaskConical",
+    category: "Laboratory",
+    points: 50,
+    requirement: {
+      type: "completed_practicals",
+      target: 1,
+    },
+  },
+  {
+    id: "calculation-expert",
+    title: "Calculation Expert",
+    description: "Successfully complete ten scientific calculations.",
+    icon: "Calculator",
+    category: "Practice",
+    points: 40,
+    requirement: {
+      type: "successful_calculations",
+      target: 10,
+    },
+  },
+  {
+    id: "assessment-champion",
+    title: "Assessment Champion",
+    description: "Pass five assessments.",
+    icon: "Trophy",
+    category: "Assessments",
+    points: 75,
+    requirement: {
+      type: "passed_assessments",
+      target: 5,
+    },
+  },
+  {
+    id: "research-minded",
+    title: "Research Minded",
+    description: "Create your first research project.",
+    icon: "FileSearch",
+    category: "Research",
+    points: 40,
+    requirement: {
+      type: "research_projects",
+      target: 1,
+    },
+  },
+  {
+    id: "consistent-learner",
+    title: "Consistent Learner",
+    description: "Maintain a seven-day learning streak.",
+    icon: "Flame",
+    category: "Consistency",
+    points: 100,
+    requirement: {
+      type: "learning_streak",
+      target: 7,
+    },
+  },
+  {
+    id: "master-explorer",
+    title: "BIOVERSE Explorer",
+    description: "Complete fifty lessons and explore ten disciplines.",
+    icon: "Award",
+    category: "Special",
+    points: 200,
+    requirement: {
+      type: "combined",
+      targets: {
+        completed_lessons: 50,
+        explored_disciplines: 10,
+      },
+    },
+  },
+];
+
+export default achievements;
