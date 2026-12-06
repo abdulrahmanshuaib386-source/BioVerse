@@ -10,36 +10,128 @@ function getClient() {
 
 export async function getUserLessonProgress(userId) {
   try {
-    if (!userId) throw new Error("User ID is required.");
+    if (!userId) {
+      throw new Error("User ID is required.");
+    }
 
     const { data, error } = await getClient()
       .from("lesson_progress")
       .select("*")
       .eq("user_id", userId)
-      .order("updated_at", { ascending: false });
+      .order("last_opened_at", { ascending: false });
 
     if (error) throw error;
 
-    return { data: data || [], error: null };
+    return {
+      data: data || [],
+      error: null,
+    };
   } catch (error) {
-    return { data: [], error: error.message };
+    return {
+      data: [],
+      error: error.message,
+    };
   }
 }
 
 export async function getUserCourseEnrolments(userId) {
   try {
-    if (!userId) throw new Error("User ID is required.");
+    if (!userId) {
+      throw new Error("User ID is required.");
+    }
 
     const { data, error } = await getClient()
-      .from("course_enrolments")
+      .from("course_enrollments")
       .select("*")
-      .eq("user_id", userId);
+      .eq("user_id", userId)
+      .order("enrolled_at", { ascending: false });
 
     if (error) throw error;
 
-    return { data: data || [], error: null };
+    return {
+      data: data || [],
+      error: null,
+    };
   } catch (error) {
-    return { data: [], error: error.message };
+    return {
+      data: [],
+      error: error.message,
+    };
+  }
+}
+
+export async function saveLessonProgress({
+  userId,
+  lessonId,
+  courseId,
+  progressPercentage = 0,
+  lastPosition = 0,
+  completed = false,
+} = {}) {
+  try {
+    if (!userId || !lessonId) {
+      throw new Error("User and lesson IDs are required.");
+    }
+
+    const percentage = Math.min(
+      100,
+      Math.max(0, Number(progressPercentage) || 0)
+    );
+
+    const progressRecord = {
+      user_id: userId,
+      lesson_id: lessonId,
+      completed: completed || percentage >= 100,
+      progress_percentage: completed
+        ? 100
+        : percentage,
+      last_position: Math.max(0, Number(lastPosition) || 0),
+      last_opened_at: new Date().toISOString(),
+    };
+
+    if (courseId) {
+      progressRecord.course_id = courseId;
+    }
+
+    const client = getClient();
+
+    const { data: existing, error: lookupError } = await client
+      .from("lesson_progress")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("lesson_id", lessonId)
+      .maybeSingle();
+
+    if (lookupError) throw lookupError;
+
+    let result;
+
+    if (existing?.id) {
+      result = await client
+        .from("lesson_progress")
+        .update(progressRecord)
+        .eq("id", existing.id)
+        .select()
+        .single();
+    } else {
+      result = await client
+        .from("lesson_progress")
+        .insert(progressRecord)
+        .select()
+        .single();
+    }
+
+    if (result.error) throw result.error;
+
+    return {
+      data: result.data,
+      error: null,
+    };
+  } catch (error) {
+    return {
+      data: null,
+      error: error.message,
+    };
   }
 }
 
@@ -47,37 +139,16 @@ export async function markLessonCompleted({
   userId,
   lessonId,
   courseId,
-}) {
-  try {
-    if (!userId || !lessonId) {
-      throw new Error("User and lesson IDs are required.");
-    }
-
-    const progressRecord = {
-      user_id: userId,
-      lesson_id: lessonId,
-      is_completed: true,
-      completed_at: new Date().toISOString(),
-    };
-
-    if (courseId) {
-      progressRecord.course_id = courseId;
-    }
-
-    const { data, error } = await getClient()
-      .from("lesson_progress")
-      .upsert(progressRecord, {
-        onConflict: "user_id,lesson_id",
-      })
-      .select()
-      .single();
-
-    if (error) throw error;
-
-    return { data, error: null };
-  } catch (error) {
-    return { data: null, error: error.message };
-  }
+  lastPosition = 0,
+} = {}) {
+  return saveLessonProgress({
+    userId,
+    lessonId,
+    courseId,
+    progressPercentage: 100,
+    lastPosition,
+    completed: true,
+  });
 }
 
 export async function calculateCourseProgress(
@@ -91,25 +162,35 @@ export async function calculateCourseProgress(
     }
 
     if (!totalLessons || totalLessons < 1) {
-      return { progress: 0, error: null };
+      return {
+        progress: 0,
+        error: null,
+      };
     }
 
-    const { count, error } = await getClient()
+    const { data, error } = await getClient()
       .from("lesson_progress")
-      .select("id", { count: "exact", head: true })
+      .select("completed")
       .eq("user_id", userId)
-      .eq("course_id", courseId)
-      .eq("is_completed", true);
+      .eq("course_id", courseId);
 
     if (error) throw error;
 
-    const progress = Math.min(
-      100,
-      Math.round(((count || 0) / totalLessons) * 100)
-    );
+    const completedCount = (data || []).filter(
+      (lesson) => lesson.completed === true
+    ).length;
 
-    return { progress, error: null };
+    return {
+      progress: Math.min(
+        100,
+        Math.round((completedCount / totalLessons) * 100)
+      ),
+      error: null,
+    };
   } catch (error) {
-    return { progress: 0, error: error.message };
+    return {
+      progress: 0,
+      error: error.message,
+    };
   }
 }
