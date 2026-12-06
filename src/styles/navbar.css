@@ -1,0 +1,227 @@
+.bioverse-navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8efec;
+  font-family: "DM Sans", sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #15966d;
+  background: #e7f5ef;
+  border-radius: 13px;
+}
+
+.navbar-brand-text {
+  display: flex;
+  flex-direction: column;
+  color: #174b3e;
+  font-family: "Outfit", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.navbar-brand-text small {
+  margin-top: 2px;
+  color: #84948d;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.navbar-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #64766f;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+  color: #12865f;
+  background: #eaf6f0;
+}
+
+.navbar-account {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #52665e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.navbar-logout {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid #e5ece8;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #65776f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.navbar-logout:hover {
+  color: #c43d3d;
+  border-color: #f0d1d1;
+  background: #fff7f7;
+}
+
+.navbar-menu-toggle,
+.navbar-mobile-account {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .bioverse-navbar {
+    padding: 0 3%;
+    gap: 12px;
+  }
+
+  .navbar-links {
+    gap: 2px;
+  }
+
+  .navbar-link {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  .navbar-user {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .bioverse-navbar {
+    min-height: 68px;
+    padding: 0 20px;
+  }
+
+  .navbar-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e5ece8;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #174b3e;
+    cursor: pointer;
+  }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    padding: 16px 20px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8efec;
+    box-shadow: 0 12px 25px rgba(20, 60, 45, 0.08);
+  }
+
+  .navbar-links.open {
+    display: flex;
+  }
+
+  .navbar-link {
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .navbar-account {
+    display: none;
+  }
+
+  .navbar-mobile-account {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 15px;
+    margin-top: 8px;
+    border-top: 1px solid #edf1ef;
+  }
+
+  .navbar-mobile-account .navbar-user {
+    display: flex;
+  }
+
+  .navbar-mobile-account .navbar-logout {
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bioverse-navbar {
+    padding: 0 14px;
+  }
+
+  .navbar-brand-text {
+    font-size: 18px;
+  }
+
+  .navbar-brand-text small {
+    font-size: 8px;
+  }
+
+  .navbar-logo {
+    width: 39px;
+    height: 39px;
+  }
+}
