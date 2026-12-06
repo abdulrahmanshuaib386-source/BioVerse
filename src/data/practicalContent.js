@@ -1,4 +1,4 @@
-// src/data/practicalContent.js
+to// src/data/practicalContent.js
 
 // --------------------------------------------------
 // 1. PRACTICAL CATEGORIES
@@ -488,4 +488,464 @@ export const foundationalPracticals = [
 
 export function getFoundationalPracticalCount() {
   return foundationalPracticals.length;
+}// --------------------------------------------------
+// 8. ADDITIONAL DISCIPLINE PRACTICALS
+// --------------------------------------------------
+
+export const advancedPracticals = [
+
+  createPractical({
+    id: "animal-cell-observation",
+    title: "Observation of Animal Cells",
+    discipline: "Cell Biology",
+    category: PRACTICAL_CATEGORIES.ZOOLOGY,
+    level: "foundation",
+    overview: "Study of animal cell structure using approved prepared teaching slides.",
+    aim: "To observe and identify selected structures of animal cells.",
+    objectives: [
+      "Recognise the general structure of an animal cell.",
+      "Identify visible cellular boundaries and components.",
+      "Compare animal and plant cells."
+    ],
+    scientificPrinciple:
+      "Animal cells are eukaryotic cells containing membrane-bound organelles and lacking a cellulose cell wall.",
+    materials: ["Prepared animal cell slide", "Drawing paper", "Pencil"],
+    equipment: ["Compound light microscope"],
+    specimens: ["Approved prepared animal cell teaching slide"],
+    safetyRequirements: [
+      "Use prepared teaching slides.",
+      "Handle glass slides carefully.",
+      "Follow microscope safety instructions."
+    ],
+    procedure: [
+      "Obtain an approved prepared animal cell slide.",
+      "Place it correctly on the microscope stage.",
+      "Observe under low magnification.",
+      "Adjust focus and illumination.",
+      "Record visible features.",
+      "Draw and label the observed structures."
+    ],
+    observations: [
+      "Cell shape and arrangement.",
+      "Visible cell boundaries.",
+      "Differences between observed animal cells."
+    ],
+    expectedResults: [
+      "Identification of selected animal cell features.",
+      "A labelled scientific drawing."
+    ],
+    interpretation: [
+      "Explain why animal cells do not possess cellulose cell walls.",
+      "Compare the observed animal cells with plant cells."
+    ],
+    discussionQuestions: [
+      "What is the function of the cell membrane?",
+      "Why may some organelles not be visible under a light microscope?",
+      "State two differences between plant and animal cells."
+    ],
+    estimatedDuration: 60,
+    supervisionRequired: true
+  }),
+
+  createPractical({
+    id: "osmosis-demonstration",
+    title: "Demonstration of Osmosis",
+    discipline: "Cell Biology",
+    category: PRACTICAL_CATEGORIES.BIOCHEMISTRY,
+    level: "100L",
+    overview: "Investigation of water movement across a selectively permeable membrane using an approved classroom demonstration.",
+    aim: "To demonstrate the principle of osmosis.",
+    objectives: [
+      "Define osmosis.",
+      "Explain water movement across selectively permeable membranes.",
+      "Compare observations under different solution conditions.",
+      "Relate osmosis to biological systems."
+    ],
+    scientificPrinciple:
+      "Osmosis is the net movement of water across a selectively permeable membrane from a region of higher water potential to a region of lower water potential.",
+    materials: [
+      "Approved demonstration materials",
+      "Labelled solution containers",
+      "Observation sheet"
+    ],
+    equipment: [
+      "Measuring cylinder",
+      "Balance where appropriate",
+      "Timer"
+    ],
+    specimens: ["Approved plant tissue demonstration material"],
+    safetyRequirements: [
+      "Use only instructor-approved solutions.",
+      "Do not taste experimental materials.",
+      "Dispose of materials according to laboratory instructions."
+    ],
+    procedure: [
+      "Observe the demonstration setup.",
+      "Record the initial appearance or measurement of the specimen.",
+      "Observe the specimen under the assigned solution conditions.",
+      "Record the changes shown during the demonstration.",
+      "Compare the observations.",
+      "Explain the results using water potential."
+    ],
+    observations: [
+      "Changes in specimen appearance.",
+      "Differences between solution conditions.",
+      "Changes in recorded measurements."
+    ],
+    expectedResults: [
+      "Recognition that water movement depends on differences in water potential."
+    ],
+    interpretation: [
+      "Relate the observations to hypotonic, isotonic and hypertonic conditions."
+    ],
+    discussionQuestions: [
+      "What is osmosis?",
+      "What is a selectively permeable membrane?",
+      "How does osmosis help maintain plant cell turgidity?"
+    ],
+    estimatedDuration: 60,
+    supervisionRequired: true
+  }),
+
+  createPractical({
+    id: "enzyme-activity-demonstration",
+    title: "Demonstration of Enzyme Activity",
+    discipline: "Biochemistry",
+    category: PRACTICAL_CATEGORIES.BIOCHEMISTRY,
+    level: "100L",
+    overview: "Study of how enzymes influence biological reactions through an instructor-approved demonstration.",
+    aim: "To understand the basic principles of enzyme activity.",
+    objectives: [
+      "Explain enzyme function.",
+      "Describe substrate specificity.",
+      "Identify factors affecting enzyme activity.",
+      "Interpret demonstration results."
+    ],
+    scientificPrinciple:
+      "Enzymes are biological catalysts that increase reaction rates by lowering activation energy without being consumed in the reaction.",
+    materials: [
+      "Approved enzyme demonstration materials",
+      "Observation sheet"
+    ],
+    equipment: [
+      "Thermometer",
+      "Timer",
+      "Measuring equipment"
+    ],
+    safetyRequirements: [
+      "Use only approved demonstration materials.",
+      "Avoid contact with unknown biological materials.",
+      "Follow instructor guidance."
+    ],
+    procedure: [
+      "Review the demonstration variables.",
+      "Observe the control condition.",
+      "Observe the instructor's comparison of selected conditions.",
+      "Record the visible or measured outcomes.",
+      "Compare the results.",
+      "Explain the influence of the tested variable."
+    ],
+    observations: [
+      "Differences between demonstration conditions.",
+      "Changes in reaction indicators.",
+      "Recorded observations."
+    ],
+    expectedResults: [
+      "Understanding that enzyme activity can be influenced by environmental conditions."
+    ],
+    interpretation: [
+      "Explain the effects of temperature, pH and substrate concentration on enzyme activity."
+    ],
+    discussionQuestions: [
+      "What is an enzyme?",
+      "What is an active site?",
+      "Why can extreme temperatures affect enzyme activity?"
+    ],
+    estimatedDuration: 60,
+    supervisionRequired: true
+  }),
+
+  createPractical({
+    id: "dna-structure-model",
+    title: "Study of DNA Structure",
+    discipline: "Genetics",
+    category: PRACTICAL_CATEGORIES.GENETICS,
+    level: "100L",
+    overview: "Study of DNA organisation and complementary base pairing using educational models.",
+    aim: "To understand the structural organisation of DNA.",
+    objectives: [
+      "Identify the components of a nucleotide.",
+      "Describe the DNA double helix.",
+      "Explain complementary base pairing.",
+      "Relate DNA structure to genetic information."
+    ],
+    scientificPrinciple:
+      "DNA consists of two antiparallel nucleotide strands held together by complementary base pairing between nitrogenous bases.",
+    materials: [
+      "DNA educational model",
+      "DNA structure diagram",
+      "Recording sheet"
+    ],
+    equipment: ["Molecular model kit where available"],
+    safetyRequirements: [
+      "Use educational models only.",
+      "Follow normal classroom and laboratory handling rules."
+    ],
+    procedure: [
+      "Observe the DNA model.",
+      "Identify the sugar-phosphate backbone.",
+      "Identify the four nitrogenous bases.",
+      "Examine complementary base pairing.",
+      "Draw and label a simplified DNA structure."
+    ],
+    observations: [
+      "Nucleotide arrangement.",
+      "Complementary base pairs.",
+      "Double-stranded organisation."
+    ],
+    expectedResults: [
+      "A correctly labelled representation of DNA structure."
+    ],
+    interpretation: [
+      "Explain how complementary base pairing supports DNA replication."
+    ],
+    discussionQuestions: [
+      "What are the components of a nucleotide?",
+      "Which bases pair together in DNA?",
+      "Why is DNA described as antiparallel?"
+    ],
+    estimatedDuration: 45,
+    supervisionRequired: false
+  }),
+
+  createPractical({
+    id: "bioinformatics-sequence-exploration",
+    title: "Introduction to Biological Sequence Analysis",
+    discipline: "Bioinformatics",
+    category: PRACTICAL_CATEGORIES.BIOINFORMATICS,
+    level: "200L",
+    overview: "Introduction to examining biological sequence data using approved public educational datasets and software.",
+    aim: "To understand the basic organisation and interpretation of biological sequences.",
+    objectives: [
+      "Recognise DNA and protein sequence formats.",
+      "Identify sequence characters.",
+      "Understand sequence length and composition.",
+      "Interpret a basic sequence comparison."
+    ],
+    scientificPrinciple:
+      "Bioinformatics applies computational methods to biological data, allowing researchers to organise, compare and interpret biological sequences.",
+    materials: [
+      "Sample educational sequence dataset",
+      "Computer or approved mobile device",
+      "Observation sheet"
+    ],
+    equipment: [
+      "Approved sequence analysis software or educational platform"
+    ],
+    safetyRequirements: [
+      "Use trusted educational data sources.",
+      "Do not upload private or identifiable human genetic data.",
+      "Follow software and institutional data policies."
+    ],
+    procedure: [
+      "Open the approved educational sequence dataset.",
+      "Identify the sequence type.",
+      "Observe the sequence length.",
+      "Examine the nucleotide or amino acid composition.",
+      "Compare the provided educational sequences.",
+      "Record similarities and differences."
+    ],
+    observations: [
+      "Sequence length.",
+      "Sequence composition.",
+      "Observed similarities and differences."
+    ],
+    expectedResults: [
+      "A basic sequence comparison report."
+    ],
+    interpretation: [
+      "Explain what sequence similarity may indicate and why it does not automatically prove identical biological function."
+    ],
+    discussionQuestions: [
+      "What is a biological sequence?",
+      "What is sequence alignment?",
+      "Why is biological context important when interpreting sequence similarity?"
+    ],
+    estimatedDuration: 90,
+    supervisionRequired: false
+  })
+
+];
+// --------------------------------------------------
+// 9. COMBINE PRACTICAL COLLECTIONS
+// --------------------------------------------------
+
+export const ALL_PRACTICALS = [
+  ...foundationalPracticals,
+  ...advancedPracticals
+];
+
+// --------------------------------------------------
+// 10. PRACTICAL ACCESS FUNCTIONS
+// --------------------------------------------------
+
+export function getAllPracticals() {
+  return ALL_PRACTICALS;
 }
+
+export function getPracticalById(id) {
+  return ALL_PRACTICALS.find(
+    (practical) => practical.id === id
+  ) || null;
+}
+
+export function getPracticalsByDiscipline(discipline) {
+  return ALL_PRACTICALS.filter(
+    (practical) =>
+      practical.discipline.toLowerCase() === discipline.toLowerCase()
+  );
+}
+
+export function getPracticalsByCategory(category) {
+  return ALL_PRACTICALS.filter(
+    (practical) => practical.category === category
+  );
+}
+
+export function getPracticalsByLevel(level) {
+  return ALL_PRACTICALS.filter(
+    (practical) => practical.level === level
+  );
+}
+
+// --------------------------------------------------
+// 11. PRACTICAL SEARCH
+// --------------------------------------------------
+
+export function searchPracticals(query) {
+  const term = query?.trim().toLowerCase();
+
+  if (!term) return ALL_PRACTICALS;
+
+  return ALL_PRACTICALS.filter((practical) => {
+    const searchable = [
+      practical.title,
+      practical.discipline,
+      practical.category,
+      practical.level,
+      practical.overview,
+      practical.aim,
+      ...practical.objectives
+    ];
+
+    return searchable
+      .filter(Boolean)
+      .some((value) => value.toLowerCase().includes(term));
+  });
+}
+
+// --------------------------------------------------
+// 12. PRACTICAL STATISTICS
+// --------------------------------------------------
+
+export function getPracticalStatistics() {
+  const categories = [
+    ...new Set(ALL_PRACTICALS.map((item) => item.category))
+  ];
+
+  const levels = [
+    ...new Set(ALL_PRACTICALS.map((item) => item.level))
+  ];
+
+  return {
+    totalPracticals: ALL_PRACTICALS.length,
+
+    totalDisciplines: [
+      ...new Set(ALL_PRACTICALS.map((item) => item.discipline))
+    ].length,
+
+    totalCategories: categories.length,
+
+    practicalsByCategory: Object.fromEntries(
+      categories.map((category) => [
+        category,
+        ALL_PRACTICALS.filter(
+          (item) => item.category === category
+        ).length
+      ])
+    ),
+
+    practicalsByLevel: Object.fromEntries(
+      levels.map((level) => [
+        level,
+        ALL_PRACTICALS.filter(
+          (item) => item.level === level
+        ).length
+      ])
+    )
+  };
+}
+
+// --------------------------------------------------
+// 13. PRACTICAL VALIDATION
+// --------------------------------------------------
+
+export function validatePracticals() {
+  const errors = [];
+  const ids = new Set();
+
+  ALL_PRACTICALS.forEach((practical) => {
+    if (!practical.id) {
+      errors.push("A practical is missing its ID.");
+    } else if (ids.has(practical.id)) {
+      errors.push(`Duplicate practical ID: ${practical.id}`);
+    } else {
+      ids.add(practical.id);
+    }
+
+    if (!practical.title) {
+      errors.push(`Practical ${practical.id} has no title.`);
+    }
+
+    if (!practical.aim) {
+      errors.push(`${practical.title} has no aim.`);
+    }
+
+    if (!Array.isArray(practical.procedure)) {
+      errors.push(`${practical.title} has an invalid procedure.`);
+    }
+
+    if (!Array.isArray(practical.safetyRequirements)) {
+      errors.push(`${practical.title} has no valid safety guidance.`);
+    }
+  });
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    totalPracticals: ALL_PRACTICALS.length
+  };
+}
+
+// --------------------------------------------------
+// 14. DEFAULT EXPORT
+// --------------------------------------------------
+
+export default {
+  PRACTICAL_CATEGORIES,
+  PRACTICAL_LEVELS,
+  STANDARD_PRACTICAL_STRUCTURE,
+  GENERAL_LABORATORY_SAFETY,
+  foundationalPracticals,
+  advancedPracticals,
+  ALL_PRACTICALS,
+  createPractical,
+  getAllPracticals,
+  getPracticalById,
+  getPracticalsByDiscipline,
+  getPracticalsByCategory,
+  getPracticalsByLevel,
+  searchPracticals,
+  getPracticalStatistics,
+  validatePracticals
+};
