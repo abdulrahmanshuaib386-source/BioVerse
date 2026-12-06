@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
 import {
   Atom,
   ArrowRight,
@@ -6,6 +7,8 @@ import {
   EyeOff,
   Microscope,
   ShieldCheck,
+  ArrowLeft,
+  LockKeyhole,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -25,25 +28,45 @@ const educationLevels = [
 const disciplines = [
   "Microbiology",
   "Biochemistry",
+  "Molecular Biology & Genetics",
   "Anatomy",
   "Physiology",
-  "Genetics",
-  "Biotechnology",
+  "Immunology",
+  "Pharmacology",
+  "Pathology",
   "Botany",
   "Zoology",
-  "Immunology",
+  "Cell Biology",
   "Virology",
-  "Pharmacology",
+  "Mycology",
+  "Parasitology",
+  "Biotechnology",
   "Bioinformatics",
+  "Environmental Science",
+  "Food Science",
+  "Agricultural Science",
+  "Marine Biology",
+  "Forensic Science",
+  "Public Health",
+  "Human Biology",
   "Other",
 ];
 
 export default function Auth() {
-  const { signUp, signIn, isSupabaseConfigured } = useAuth();
+  const {
+    signUp,
+    signIn,
+    resetPassword,
+    updatePassword,
+    isSupabaseConfigured,
+  } = useAuth();
 
   const [mode, setMode] = useState("signup");
+
   const [showPassword, setShowPassword] = useState(false);
+
   const [loading, setLoading] = useState(false);
+
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -51,11 +74,26 @@ export default function Auth() {
     fullName: "",
     email: "",
     password: "",
+    confirmPassword: "",
     educationLevel: "",
     interests: [],
   });
 
   const isSignup = mode === "signup";
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
+    if (
+      hash.includes("type=recovery") ||
+      params.get("type") === "recovery"
+    ) {
+      setMode("reset");
+    }
+  }, []);
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -70,7 +108,9 @@ export default function Auth() {
     setForm((previous) => ({
       ...previous,
       interests: previous.interests.includes(interest)
-        ? previous.interests.filter((item) => item !== interest)
+        ? previous.interests.filter(
+            (item) => item !== interest
+          )
         : [...previous.interests, interest],
     }));
   }
@@ -79,6 +119,7 @@ export default function Auth() {
     setMode(newMode);
     setMessage("");
     setErrorMessage("");
+    setShowPassword(false);
   }
 
   async function handleSubmit(event) {
@@ -89,24 +130,7 @@ export default function Auth() {
 
     if (!isSupabaseConfigured) {
       setErrorMessage(
-        "BIOVERSE authentication is not connected yet. Please try again later."
-      );
-      return;
-    }
-
-    if (form.password.length < 8) {
-      setErrorMessage(
-        "Your password must contain at least 8 characters."
-      );
-      return;
-    }
-
-    if (
-      isSignup &&
-      (!form.fullName.trim() || !form.educationLevel)
-    ) {
-      setErrorMessage(
-        "Please provide your full name and education level."
+        "BIOVERSE authentication is not connected yet."
       );
       return;
     }
@@ -114,10 +138,27 @@ export default function Auth() {
     setLoading(true);
 
     try {
-      if (isSignup) {
+      // ACCOUNT REGISTRATION
+      if (mode === "signup") {
+        if (!form.fullName.trim()) {
+          throw new Error("Please enter your full name.");
+        }
+
+        if (!form.educationLevel) {
+          throw new Error(
+            "Please select your educational level."
+          );
+        }
+
+        if (form.password.length < 8) {
+          throw new Error(
+            "Password must contain at least 8 characters."
+          );
+        }
+
         const { data, error } = await signUp({
-          fullName: form.fullName.trim(),
-          email: form.email.trim(),
+          fullName: form.fullName,
+          email: form.email,
           password: form.password,
           educationLevel: form.educationLevel,
           interests: form.interests,
@@ -131,12 +172,21 @@ export default function Auth() {
           );
         } else {
           setMessage(
-            "Account created! Please check your email for a verification link before signing in."
+            "Account created! Check your email if verification is required."
           );
         }
-      } else {
+      }
+
+      // LOGIN
+      else if (mode === "signin") {
+        if (!form.email || !form.password) {
+          throw new Error(
+            "Please enter your email and password."
+          );
+        }
+
         const { error } = await signIn(
-          form.email.trim(),
+          form.email,
           form.password
         );
 
@@ -144,9 +194,62 @@ export default function Auth() {
 
         setMessage("Welcome back to BIOVERSE!");
       }
+
+      // FORGOT PASSWORD
+      else if (mode === "forgot") {
+        if (!form.email) {
+          throw new Error(
+            "Please enter your registered email address."
+          );
+        }
+
+        const { error } = await resetPassword(
+          form.email
+        );
+
+        if (error) throw error;
+
+        setMessage(
+          "If an account exists with that email, a password recovery link will be sent."
+        );
+      }
+
+      // UPDATE PASSWORD
+      else if (mode === "reset") {
+        if (form.password.length < 8) {
+          throw new Error(
+            "Your new password must contain at least 8 characters."
+          );
+        }
+
+        if (
+          form.password !== form.confirmPassword
+        ) {
+          throw new Error(
+            "Your passwords do not match."
+          );
+        }
+
+        const { error } = await updatePassword(
+          form.password
+        );
+
+        if (error) throw error;
+
+        setMessage(
+          "Your password has been updated successfully. You can now sign in."
+        );
+
+        setForm((previous) => ({
+          ...previous,
+          password: "",
+          confirmPassword: "",
+        }));
+      }
     } catch (error) {
       setErrorMessage(
-        error.message || "Something went wrong. Please try again."
+        error.message ||
+          "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
@@ -155,7 +258,11 @@ export default function Auth() {
 
   return (
     <main className="auth-page">
+
+      {/* LEFT BRANDING PANEL */}
+
       <section className="auth-visual">
+
         <div className="auth-brand">
           <div className="auth-brand-icon">
             <Atom size={25} />
@@ -165,6 +272,7 @@ export default function Auth() {
         </div>
 
         <div className="auth-visual-content">
+
           <div className="auth-eyebrow">
             <Microscope size={15} />
             THE WORLD OF LIFE SCIENCES
@@ -184,95 +292,135 @@ export default function Auth() {
           </p>
 
           <div className="auth-benefits">
+
             <div>
               <ShieldCheck size={19} />
-              <span>Your learning progress stays with you.</span>
+              <span>
+                Your learning progress stays with you.
+              </span>
             </div>
 
             <div>
               <Microscope size={19} />
-              <span>Explore practical and scientific learning.</span>
+              <span>
+                Explore practical and scientific learning.
+              </span>
             </div>
 
             <div>
               <Atom size={19} />
-              <span>Learn across 23 scientific disciplines.</span>
+              <span>
+                Learn across 23 scientific disciplines.
+              </span>
             </div>
+
           </div>
         </div>
 
         <div className="auth-visual-footer">
           BIOVERSE · Explore. Learn. Discover.
         </div>
+
       </section>
 
+      {/* AUTHENTICATION PANEL */}
+
       <section className="auth-form-section">
+
         <div className="auth-form-container">
+
           <div className="auth-mobile-brand">
             <div className="auth-brand-icon">
               <Atom size={23} />
             </div>
+
             <span>BIOVERSE</span>
           </div>
 
           <div className="auth-heading">
+
             <span className="auth-small-label">
               YOUR SCIENTIFIC JOURNEY
             </span>
 
             <h2>
-              {isSignup
-                ? "Create your account"
-                : "Welcome back"}
+              {mode === "signup" && "Create your account"}
+              {mode === "signin" && "Welcome back"}
+              {mode === "forgot" && "Reset your password"}
+              {mode === "reset" && "Create a new password"}
             </h2>
 
             <p>
-              {isSignup
-                ? "Join BIOVERSE and begin exploring."
-                : "Sign in to continue your learning journey."}
+              {mode === "signup" &&
+                "Join BIOVERSE and begin exploring."}
+
+              {mode === "signin" &&
+                "Sign in to continue your learning journey."}
+
+              {mode === "forgot" &&
+                "Enter your email address to receive a recovery link."}
+
+              {mode === "reset" &&
+                "Choose a secure new password for your account."}
             </p>
+
           </div>
 
-          <div className="auth-tabs">
-            <button
-              type="button"
-              className={isSignup ? "active" : ""}
-              onClick={() => switchMode("signup")}
-            >
-              Create account
-            </button>
+          {/* AUTH TABS */}
 
-            <button
-              type="button"
-              className={!isSignup ? "active" : ""}
-              onClick={() => switchMode("signin")}
-            >
-              Sign in
-            </button>
-          </div>
+          {(mode === "signup" || mode === "signin") && (
+            <div className="auth-tabs">
+
+              <button
+                type="button"
+                className={
+                  isSignup ? "active" : ""
+                }
+                onClick={() => switchMode("signup")}
+              >
+                Create account
+              </button>
+
+              <button
+                type="button"
+                className={
+                  !isSignup ? "active" : ""
+                }
+                onClick={() => switchMode("signin")}
+              >
+                Sign in
+              </button>
+
+            </div>
+          )}
 
           {!isSupabaseConfigured && (
             <div className="auth-notice">
-              Account services are being configured.
+              Account services are currently unavailable.
             </div>
           )}
 
           {message && (
-            <div className="auth-success">
+            <div className="auth-success" role="status">
               {message}
             </div>
           )}
 
           {errorMessage && (
-            <div className="auth-error">
+            <div className="auth-error" role="alert">
               {errorMessage}
             </div>
           )}
 
           <form onSubmit={handleSubmit}>
+
+            {/* REGISTRATION FIELDS */}
+
             {isSignup && (
               <>
-                <label htmlFor="fullName">Full name</label>
+                <label htmlFor="fullName">
+                  Full name
+                </label>
 
                 <input
                   id="fullName"
@@ -281,6 +429,7 @@ export default function Auth() {
                   placeholder="Enter your full name"
                   value={form.fullName}
                   onChange={updateField}
+                  autoComplete="name"
                   required
                 />
 
@@ -306,7 +455,9 @@ export default function Auth() {
                   ))}
                 </select>
 
-                <label>Areas of interest</label>
+                <label>
+                  Areas of interest
+                </label>
 
                 <p className="auth-interest-hint">
                   Select the scientific fields you are interested in.
@@ -322,7 +473,9 @@ export default function Auth() {
                           ? "selected"
                           : ""
                       }
-                      onClick={() => toggleInterest(interest)}
+                      onClick={() =>
+                        toggleInterest(interest)
+                      }
                     >
                       {interest}
                     </button>
@@ -331,67 +484,164 @@ export default function Auth() {
               </>
             )}
 
-            <label htmlFor="email">Email address</label>
+            {/* EMAIL FIELD */}
 
-            <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="you@example.com"
-              value={form.email}
-              onChange={updateField}
-              autoComplete="email"
-              required
-            />
+            {mode !== "reset" && (
+              <>
+                <label htmlFor="email">
+                  Email address
+                </label>
 
-            <label htmlFor="password">Password</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={updateField}
+                  autoComplete="email"
+                  required
+                />
+              </>
+            )}
 
-            <div className="auth-password-wrapper">
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="At least 8 characters"
-                value={form.password}
-                onChange={updateField}
-                autoComplete={
-                  isSignup ? "new-password" : "current-password"
-                }
-                required
-              />
+            {/* PASSWORD FIELD */}
 
+            {(
+              mode === "signup" ||
+              mode === "signin" ||
+              mode === "reset"
+            ) && (
+              <>
+                <label htmlFor="password">
+                  {mode === "reset"
+                    ? "New password"
+                    : "Password"}
+                </label>
+
+                <div className="auth-password-wrapper">
+
+                  <input
+                    id="password"
+                    name="password"
+                    type={
+                      showPassword
+                        ? "text"
+                        : "password"
+                    }
+                    placeholder="At least 8 characters"
+                    value={form.password}
+                    onChange={updateField}
+                    autoComplete={
+                      mode === "signin"
+                        ? "current-password"
+                        : "new-password"
+                    }
+                    minLength={8}
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="auth-password-toggle"
+                    onClick={() =>
+                      setShowPassword(!showPassword)
+                    }
+                    aria-label={
+                      showPassword
+                        ? "Hide password"
+                        : "Show password"
+                    }
+                  >
+                    {showPassword ? (
+                      <EyeOff size={19} />
+                    ) : (
+                      <Eye size={19} />
+                    )}
+                  </button>
+
+                </div>
+              </>
+            )}
+
+            {/* CONFIRM NEW PASSWORD */}
+
+            {mode === "reset" && (
+              <>
+                <label htmlFor="confirmPassword">
+                  Confirm new password
+                </label>
+
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type={
+                    showPassword
+                      ? "text"
+                      : "password"
+                  }
+                  placeholder="Enter your new password again"
+                  value={form.confirmPassword}
+                  onChange={updateField}
+                  minLength={8}
+                  required
+                />
+              </>
+            )}
+
+            {/* FORGOT PASSWORD LINK */}
+
+            {mode === "signin" && (
               <button
                 type="button"
-                className="auth-password-toggle"
-                onClick={() =>
-                  setShowPassword(!showPassword)
-                }
-                aria-label={
-                  showPassword ? "Hide password" : "Show password"
-                }
+                className="auth-forgot-link"
+                onClick={() => switchMode("forgot")}
               >
-                {showPassword ? (
-                  <EyeOff size={19} />
-                ) : (
-                  <Eye size={19} />
-                )}
+                Forgot password?
               </button>
-            </div>
+            )}
+
+            {/* SUBMIT BUTTON */}
 
             <button
               type="submit"
               className="auth-submit"
-              disabled={loading || !isSupabaseConfigured}
+              disabled={
+                loading || !isSupabaseConfigured
+              }
             >
               {loading
                 ? "Please wait..."
-                : isSignup
+                : mode === "signup"
                   ? "Create BIOVERSE account"
-                  : "Sign in to BIOVERSE"}
+                  : mode === "signin"
+                    ? "Sign in to BIOVERSE"
+                    : mode === "forgot"
+                      ? "Send recovery link"
+                      : "Update password"}
 
               {!loading && <ArrowRight size={18} />}
             </button>
+
           </form>
+
+          {/* BACK BUTTON */}
+
+          {(mode === "forgot" || mode === "reset") && (
+            <button
+              type="button"
+              className="auth-back-button"
+              onClick={() => switchMode("signin")}
+            >
+              <ArrowLeft size={16} />
+              Back to sign in
+            </button>
+          )}
+
+          <div className="auth-security-note">
+            <LockKeyhole size={16} />
+            Your account information is protected.
+          </div>
 
           <p className="auth-terms">
             By using BIOVERSE, you agree to use the platform
@@ -401,8 +651,11 @@ export default function Auth() {
           <div className="auth-bottom">
             BIOVERSE © 2026. All rights reserved.
           </div>
+
         </div>
+
       </section>
+
     </main>
   );
 }
