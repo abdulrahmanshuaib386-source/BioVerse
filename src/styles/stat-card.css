@@ -1,0 +1,88 @@
+.bio-stat-card {
+  min-width: 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5ece7;
+  border-radius: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bio-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(24, 59, 48, 0.06);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #159b72;
+  background: #e9f7f0;
+  border-radius: 12px;
+}
+
+.stat-card-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  color: #16845e;
+  background: #eaf8f0;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stat-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.stat-card-title {
+  margin: 0;
+  color: #718079;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-card-info h3 {
+  margin: 0;
+  color: #183b30;
+  font-family: "Outfit", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.stat-card-description {
+  margin: 0;
+  color: #93a098;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .bio-stat-card {
+    padding: 17px;
+  }
+
+  .stat-card-info h3 {
+    font-size: 26px;
+  }
+
+  .stat-card-top {
+    margin-bottom: 15px;
+  }
+}
