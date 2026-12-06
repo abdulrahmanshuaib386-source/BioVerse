@@ -1,4 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
@@ -15,6 +20,8 @@ export default function useProgress() {
     if (!supabase || !user?.id || !isAuthenticated) {
       setLessonProgress([]);
       setCourseEnrolments([]);
+      setError(null);
+      setLoading(false);
       return;
     }
 
@@ -29,18 +36,25 @@ export default function useProgress() {
           .eq("user_id", user.id),
 
         supabase
-          .from("course_enrolments")
+          .from("course_enrollments")
           .select("*")
           .eq("user_id", user.id),
       ]);
 
-      if (lessonsResult.error) throw lessonsResult.error;
-      if (coursesResult.error) throw coursesResult.error;
+      if (lessonsResult.error) {
+        throw lessonsResult.error;
+      }
+
+      if (coursesResult.error) {
+        throw coursesResult.error;
+      }
 
       setLessonProgress(lessonsResult.data || []);
       setCourseEnrolments(coursesResult.data || []);
     } catch (err) {
-      setError(err.message || "Unable to retrieve learning progress.");
+      setError(
+        err.message || "Unable to retrieve learning progress."
+      );
     } finally {
       setLoading(false);
     }
@@ -53,7 +67,7 @@ export default function useProgress() {
   const completedLessons = useMemo(
     () =>
       lessonProgress.filter(
-        (lesson) => lesson.is_completed === true
+        (lesson) => lesson.completed === true
       ).length,
     [lessonProgress]
   );
@@ -74,7 +88,18 @@ export default function useProgress() {
         (item) => item.lesson_id === lessonId
       );
 
-      return lesson?.is_completed ? "completed" : "not_started";
+      return lesson?.completed ? "completed" : "not_started";
+    },
+    [lessonProgress]
+  );
+
+  const getLessonProgress = useCallback(
+    (lessonId) => {
+      const lesson = lessonProgress.find(
+        (item) => item.lesson_id === lessonId
+      );
+
+      return lesson?.progress_percentage || 0;
     },
     [lessonProgress]
   );
@@ -97,6 +122,7 @@ export default function useProgress() {
     error,
     fetchProgress,
     getLessonStatus,
+    getLessonProgress,
     getCourseEnrolment,
   };
 }
