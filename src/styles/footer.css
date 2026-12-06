@@ -1,0 +1,174 @@
+.bioverse-footer {
+  width: 100%;
+  padding: 45px 5% 20px;
+  background: #ffffff;
+  border-top: 1px solid #e8efec;
+  font-family: "DM Sans", sans-serif;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 45px;
+  padding-bottom: 35px;
+}
+
+.footer-brand {
+  max-width: 310px;
+}
+
+.footer-logo {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #e8f5ef;
+  color: #15966d;
+  margin-bottom: 12px;
+}
+
+.footer-brand h2 {
+  margin: 0;
+  color: #174b3e;
+  font-family: "Outfit", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.footer-tagline {
+  margin: 9px 0;
+  color: #15966d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.footer-description {
+  margin: 10px 0 0;
+  color: #7d8e85;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.footer-column h3 {
+  margin: 5px 0 6px;
+  color: #244b3e;
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-column a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #788980;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: #15966d;
+}
+
+.footer-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid #e3efe8;
+  border-radius: 10px;
+  background: #f7faf8;
+  color: #15966d;
+}
+
+.footer-disclaimer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer-disclaimer p {
+  margin: 0;
+  color: #71847a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 20px;
+  margin-top: 22px;
+  border-top: 1px solid #edf1ef;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #899990;
+  font-size: 11px;
+}
+
+.footer-back-to-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #15966d;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+  }
+}
+
+@media (max-width: 550px) {
+  .bioverse-footer {
+    padding: 35px 20px 18px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 18px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+
+  .footer-column h3 {
+    font-size: 13px;
+  }
+
+  .footer-column a {
+    font-size: 11px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-column a {
+    transition: none;
+  }
+}
