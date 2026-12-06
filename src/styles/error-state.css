@@ -1,0 +1,107 @@
+.bio-error-state {
+  width: 100%;
+  min-height: 280px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #f0dddd;
+  border-radius: 16px;
+}
+
+.error-state-icon {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: #d97757;
+  background: #fff1ec;
+  border-radius: 50%;
+}
+
+.bio-error-state h3 {
+  margin: 0;
+  color: #263b32;
+  font-family: "Outfit", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.bio-error-state p {
+  max-width: 430px;
+  margin: 10px 0 0;
+  color: #718079;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.error-state-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.error-retry-button,
+.error-back-button {
+  min-height: 42px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.error-retry-button {
+  color: #ffffff;
+  background: #159b72;
+  border: 1px solid #159b72;
+}
+
+.error-retry-button:hover {
+  background: #107d5b;
+}
+
+.error-back-button {
+  color: #52665c;
+  background: #ffffff;
+  border: 1px solid #dce6df;
+}
+
+.error-back-button:hover {
+  background: #f3f8f4;
+}
+
+.error-retry-button:focus-visible,
+.error-back-button:focus-visible {
+  outline: 3px solid rgba(21, 155, 114, 0.25);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .bio-error-state {
+    min-height: 250px;
+    padding: 30px 18px;
+  }
+
+  .error-state-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .error-state-actions button {
+    width: 100%;
+  }
+}
