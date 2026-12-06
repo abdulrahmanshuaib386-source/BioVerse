@@ -1,0 +1,63 @@
+.bio-skeleton {
+  display: block;
+  flex-shrink: 0;
+  background: linear-gradient(
+    90deg,
+    #edf2ef 25%,
+    #f7faf8 50%,
+    #edf2ef 75%
+  );
+  background-size: 200% 100%;
+  animation: bio-skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes bio-skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #e5ece7;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.skeleton-course-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 2px 4px 8px;
+}
+
+.skeleton-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e5ece7;
+  border-radius: 14px;
+}
+
+.skeleton-profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-skeleton {
+    animation: none;
+    background: #edf2ef;
+  }
+}
