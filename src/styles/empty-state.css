@@ -1,0 +1,112 @@
+.bio-empty-state {
+  width: 100%;
+  min-height: 280px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #d7e4dd;
+  border-radius: 16px;
+}
+
+.empty-state-icon {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: #159b72;
+  background: #e9f7f0;
+  border-radius: 50%;
+}
+
+.bio-empty-state h3 {
+  margin: 0;
+  color: #183b30;
+  font-family: "Outfit", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.bio-empty-state p {
+  max-width: 430px;
+  margin: 10px 0 0;
+  color: #718079;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.empty-state-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.empty-state-primary,
+.empty-state-secondary {
+  min-height: 42px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.empty-state-primary {
+  color: #ffffff;
+  background: #159b72;
+  border: 1px solid #159b72;
+}
+
+.empty-state-primary:hover:not(:disabled) {
+  background: #107d5b;
+  border-color: #107d5b;
+  transform: translateY(-1px);
+}
+
+.empty-state-secondary {
+  color: #285d49;
+  background: #ffffff;
+  border: 1px solid #d7e4dd;
+}
+
+.empty-state-secondary:hover:not(:disabled) {
+  background: #f0f8f3;
+}
+
+.empty-state-primary:disabled,
+.empty-state-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .bio-empty-state {
+    min-height: 250px;
+    padding: 30px 18px;
+  }
+
+  .bio-empty-state h3 {
+    font-size: 18px;
+  }
+
+  .empty-state-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .empty-state-actions button {
+    width: 100%;
+  }
+}
