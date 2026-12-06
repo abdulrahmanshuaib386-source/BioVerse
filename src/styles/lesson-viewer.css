@@ -1,0 +1,264 @@
+.lesson-viewer {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #173d30;
+}
+
+.lesson-header {
+  background: #ffffff;
+  border: 1px solid #e7eee9;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.lesson-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #84948b;
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+
+.lesson-breadcrumb svg {
+  color: #15966d;
+}
+
+.lesson-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.lesson-label {
+  display: inline-block;
+  color: #15966d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.lesson-heading h1 {
+  color: #173d30;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.lesson-heading p {
+  color: #84948b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 650px;
+}
+
+.lesson-duration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #eff8f3;
+  color: #15966d;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lesson-progress {
+  margin-top: 28px;
+}
+
+.lesson-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.lesson-progress > div:first-child span {
+  color: #84948b;
+}
+
+.lesson-progress > div:first-child strong {
+  color: #15966d;
+}
+
+.lesson-progress-track {
+  width: 100%;
+  height: 7px;
+  background: #e8f1ec;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.lesson-progress-fill {
+  height: 100%;
+  background: #15966d;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.lesson-content {
+  background: #ffffff;
+  border: 1px solid #e7eee9;
+  border-radius: 18px;
+  padding: 32px;
+  min-height: 300px;
+}
+
+.lesson-section {
+  margin-bottom: 30px;
+}
+
+.lesson-section:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-section h2 {
+  color: #173d30;
+  font-size: 21px;
+  margin: 0 0 15px;
+}
+
+.lesson-section p,
+.lesson-section li {
+  color: #536b5e;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.lesson-section ul {
+  padding-left: 24px;
+}
+
+.lesson-section li {
+  margin-bottom: 8px;
+}
+
+.lesson-video {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #132d22;
+}
+
+.lesson-video video {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+}
+
+.lesson-image {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #f5f8f6;
+}
+
+.lesson-empty {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #84948b;
+  padding: 30px;
+}
+
+.lesson-empty svg {
+  color: #15966d;
+  margin-bottom: 15px;
+}
+
+.lesson-empty h2 {
+  color: #173d30;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.lesson-empty p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.lesson-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.lesson-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.lesson-previous {
+  background: #eff4f0;
+  color: #456456;
+}
+
+.lesson-complete,
+.lesson-next {
+  background: #15966d;
+  color: #ffffff;
+}
+
+.lesson-actions button:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.lesson-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lesson-complete.is-complete {
+  background: #e9f7f0;
+  color: #15966d;
+}
+
+@media (max-width: 650px) {
+  .lesson-header,
+  .lesson-content {
+    padding: 20px;
+  }
+
+  .lesson-heading {
+    flex-direction: column;
+  }
+
+  .lesson-actions {
+    flex-wrap: wrap;
+  }
+
+  .lesson-actions button {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .lesson-section p,
+  .lesson-section li {
+    font-size: 14px;
+  }
+}
