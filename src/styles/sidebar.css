@@ -1,6 +1,7 @@
 .bioverse-sidebar {
   width: 265px;
   height: calc(100vh - 76px);
+  height: calc(100dvh - 76px);
   position: sticky;
   top: 76px;
   display: flex;
@@ -36,6 +37,7 @@
   border-radius: 12px;
   background: #e8f5ef;
   color: #15966d;
+  flex-shrink: 0;
 }
 
 .sidebar-brand h2 {
@@ -55,8 +57,12 @@
 
 .sidebar-content {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px 13px;
+  scrollbar-width: thin;
+  scrollbar-color: #dce8e1 transparent;
 }
 
 .sidebar-section {
@@ -69,6 +75,7 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.1px;
+  text-transform: uppercase;
 }
 
 .sidebar-section nav {
@@ -88,7 +95,13 @@
   font-size: 13px;
   font-weight: 500;
   text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
 }
 
 .sidebar-link:hover {
@@ -100,6 +113,12 @@
   background: #e8f5ef;
   color: #12865f;
   font-weight: 700;
+}
+
+.sidebar-link:focus-visible,
+.sidebar-close:focus-visible {
+  outline: 2px solid #15966d;
+  outline-offset: 3px;
 }
 
 .sidebar-footer {
@@ -116,6 +135,7 @@
 .sidebar-footer-icon {
   color: #15966d;
   padding-top: 2px;
+  flex-shrink: 0;
 }
 
 .sidebar-footer strong {
@@ -135,7 +155,7 @@
   display: none;
 }
 
-/* Tablet and mobile */
+/* Tablet and mobile navigation */
 @media (max-width: 850px) {
   .bioverse-sidebar {
     position: fixed;
@@ -143,7 +163,9 @@
     left: 0;
     bottom: 0;
     height: 100vh;
+    height: 100dvh;
     width: min(290px, 85vw);
+    max-width: 100%;
     transform: translateX(-105%);
     transition: transform 0.25s ease;
     box-shadow: 12px 0 30px rgba(20, 60, 45, 0.08);
@@ -167,26 +189,43 @@
     cursor: pointer;
   }
 
+  .sidebar-close:hover {
+    background: #e5f0e9;
+  }
+
   .sidebar-overlay {
     display: block;
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    appearance: none;
     background: rgba(14, 35, 27, 0.4);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease;
     z-index: 1100;
+    cursor: pointer;
   }
 
   .sidebar-overlay.visible {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
   }
 }
 
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   .bioverse-sidebar,
-  .sidebar-overlay {
+  .sidebar-overlay,
+  .sidebar-link {
     transition: none;
   }
 }
