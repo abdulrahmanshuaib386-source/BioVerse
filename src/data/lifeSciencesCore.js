@@ -1,4 +1,3 @@
-
 import { createCourse, COURSE_LEVELS } from "./courseStructure.js";
 
 export const coreDisciplines = [
@@ -113,7 +112,6 @@ export const coreDisciplines = [
       },
     ],
   },
-
   {
     id: "biochemistry",
     name: "Biochemistry",
@@ -224,7 +222,7 @@ export const coreDisciplines = [
       },
     ],
   },
-];  {
+  {
     id: "botany",
     name: "Botany",
     description:
@@ -334,7 +332,6 @@ export const coreDisciplines = [
       },
     ],
   },
-
   {
     id: "zoology",
     name: "Zoology",
@@ -444,7 +441,8 @@ export const coreDisciplines = [
         ],
       },
     ],
-  },  {
+  },
+  {
     id: "genetics",
     name: "Genetics",
     description:
@@ -554,7 +552,6 @@ export const coreDisciplines = [
       },
     ],
   },
-
   {
     id: "cell-biology",
     name: "Cell Biology",
@@ -697,6 +694,359 @@ export function getCoreCourses(disciplineId) {
 export function getCoreCoursesByLevel(level) {
   return coreDisciplines.flatMap((discipline) =>
     discipline.courses
+      .filter((course) => course.level  {
+    id: "zoology",
+    name: "Zoology",
+    description:
+      "The scientific study of animals, including their structure, physiology, behaviour, classification and evolution.",
+    category: "Core Science",
+    courses: [
+      {
+        id: "zoology-foundation",
+        title: "Introduction to Zoology",
+        level: COURSE_LEVELS.FOUNDATION,
+        topics: [
+          "Introduction to animal biology",
+          "Animal classification",
+          "Animal cell structure",
+          "Animal tissues",
+          "Animal body systems",
+          "Animal reproduction",
+          "Animal development",
+          "Animal ecology",
+        ],
+      },
+      {
+        id: "zoo-101",
+        title: "General Zoology",
+        level: COURSE_LEVELS.FIRST_YEAR,
+        topics: [
+          "Principles of zoology",
+          "Animal diversity",
+          "Animal classification",
+          "Animal morphology",
+          "Animal anatomy",
+          "Animal physiology",
+          "Animal reproduction",
+          "Evolutionary principles",
+        ],
+      },
+      {
+        id: "zoo-201",
+        title: "Animal Physiology",
+        level: COURSE_LEVELS.SECOND_YEAR,
+        topics: [
+          "Nutrition and digestion",
+          "Respiration",
+          "Circulation",
+          "Excretion and osmoregulation",
+          "Nervous coordination",
+          "Endocrine regulation",
+          "Movement and locomotion",
+          "Homeostasis",
+        ],
+      },
+      {
+        id: "zoo-301",
+        title: "Animal Diversity and Evolution",
+        level: COURSE_LEVELS.THIRD_YEAR,
+        topics: [
+          "Invertebrate zoology",
+          "Vertebrate zoology",
+          "Comparative anatomy",
+          "Animal evolution",
+          "Animal behaviour",
+          "Population biology",
+          "Animal adaptation",
+          "Biodiversity conservation",
+        ],
+      },
+      {
+        id: "zoo-401",
+        title: "Advanced Zoology",
+        level: COURSE_LEVELS.FOURTH_YEAR,
+        topics: [
+          "Advanced animal physiology",
+          "Developmental zoology",
+          "Molecular zoology",
+          "Animal genetics",
+          "Parasitic relationships",
+          "Wildlife management",
+          "Conservation biology",
+          "Advanced zoological research",
+        ],
+      },
+      {
+        id: "zoo-pg",
+        title: "Advanced Zoological Sciences",
+        level: COURSE_LEVELS.POSTGRADUATE,
+        topics: [
+          "Advanced animal physiology",
+          "Evolutionary developmental biology",
+          "Animal molecular genetics",
+          "Wildlife ecology",
+          "Advanced animal behaviour",
+          "Zoological research methods",
+        ],
+      },
+      {
+        id: "zoo-research",
+        title: "Zoological Research Methods",
+        level: COURSE_LEVELS.RESEARCH,
+        topics: [
+          "Animal sampling techniques",
+          "Field research methods",
+          "Animal identification",
+          "Comparative anatomy techniques",
+          "Animal behaviour observation",
+          "Zoological data analysis",
+        ],
+      },
+    ],
+  },
+  {
+    id: "genetics",
+    name: "Genetics",
+    description:
+      "The study of heredity, genes, genetic variation and how biological information is transmitted.",
+    category: "Core Science",
+    courses: [
+      {
+        id: "genetics-foundation",
+        title: "Introduction to Genetics",
+        level: COURSE_LEVELS.FOUNDATION,
+        topics: [
+          "Introduction to heredity",
+          "Genes and chromosomes",
+          "DNA and RNA",
+          "Mendelian inheritance",
+          "Genetic variation",
+          "Cell division",
+          "Mutations",
+          "Introduction to genetic disorders",
+        ],
+      },
+      {
+        id: "gen-101",
+        title: "General Genetics",
+        level: COURSE_LEVELS.FIRST_YEAR,
+        topics: [
+          "Principles of inheritance",
+          "Mendel's laws",
+          "Chromosome structure",
+          "Mitosis and meiosis",
+          "Genotype and phenotype",
+          "Dominance and recessiveness",
+          "Sex-linked inheritance",
+          "Genetic variation",
+        ],
+      },
+      {
+        id: "gen-201",
+        title: "Molecular and Classical Genetics",
+        level: COURSE_LEVELS.SECOND_YEAR,
+        topics: [
+          "DNA replication",
+          "Transcription",
+          "Translation",
+          "Gene expression",
+          "Chromosomal mutations",
+          "Gene linkage and mapping",
+          "Population genetics",
+          "Genetic recombination",
+        ],
+      },
+      {
+        id: "gen-301",
+        title: "Advanced Genetics",
+        level: COURSE_LEVELS.THIRD_YEAR,
+        topics: [
+          "Molecular genetics",
+          "Human genetics",
+          "Microbial genetics",
+          "Quantitative genetics",
+          "Epigenetics",
+          "Genetic engineering",
+          "Gene regulation",
+          "Genetic disorders",
+        ],
+      },
+      {
+        id: "gen-401",
+        title: "Genomics and Genetic Biotechnology",
+        level: COURSE_LEVELS.FOURTH_YEAR,
+        topics: [
+          "Genome organization",
+          "Genome sequencing",
+          "Functional genomics",
+          "Genetic engineering applications",
+          "CRISPR and genome editing",
+          "Molecular diagnostics",
+          "Genetic counselling principles",
+          "Genomics research",
+        ],
+      },
+      {
+        id: "gen-pg",
+        title: "Advanced Genomics",
+        level: COURSE_LEVELS.POSTGRADUATE,
+        topics: [
+          "Comparative genomics",
+          "Population genomics",
+          "Functional genomics",
+          "Epigenomic analysis",
+          "Advanced gene regulation",
+          "Computational genetics",
+        ],
+      },
+      {
+        id: "gen-research",
+        title: "Genetics Research Methods",
+        level: COURSE_LEVELS.RESEARCH,
+        topics: [
+          "Genetic experimental design",
+          "DNA extraction and analysis",
+          "PCR techniques",
+          "Gel electrophoresis",
+          "Genetic data interpretation",
+          "Sequence analysis",
+        ],
+      },
+    ],
+  },
+  {
+    id: "cell-biology",
+    name: "Cell Biology",
+    description:
+      "The study of cells, their structures, functions, interactions and molecular processes.",
+    category: "Core Science",
+    courses: [
+      {
+        id: "cell-biology-foundation",
+        title: "Introduction to Cell Biology",
+        level: COURSE_LEVELS.FOUNDATION,
+        topics: [
+          "Introduction to cell biology",
+          "Cell theory",
+          "Prokaryotic and eukaryotic cells",
+          "Cell organelles",
+          "Cell membranes",
+          "Cell division",
+          "Cellular metabolism",
+          "Cell specialization",
+        ],
+      },
+      {
+        id: "cell-101",
+        title: "General Cell Biology",
+        level: COURSE_LEVELS.FIRST_YEAR,
+        topics: [
+          "Cell theory and history",
+          "Cell structure and organization",
+          "Cell membrane structure",
+          "Membrane transport",
+          "Cytoplasm and organelles",
+          "Nucleus and chromosomes",
+          "Mitosis and meiosis",
+          "Cellular communication",
+        ],
+      },
+      {
+        id: "cell-201",
+        title: "Cellular Structure and Function",
+        level: COURSE_LEVELS.SECOND_YEAR,
+        topics: [
+          "Membrane dynamics",
+          "Mitochondrial function",
+          "Protein synthesis",
+          "Intracellular transport",
+          "Cell signalling",
+          "Cytoskeleton",
+          "Cell cycle regulation",
+          "Cellular energy metabolism",
+        ],
+      },
+      {
+        id: "cell-301",
+        title: "Molecular Cell Biology",
+        level: COURSE_LEVELS.THIRD_YEAR,
+        topics: [
+          "Molecular organization of cells",
+          "Gene expression and regulation",
+          "Cell signalling pathways",
+          "Cell differentiation",
+          "Apoptosis",
+          "Cellular stress responses",
+          "Cancer cell biology",
+          "Molecular mechanisms of disease",
+        ],
+      },
+      {
+        id: "cell-401",
+        title: "Advanced Cell Biology",
+        level: COURSE_LEVELS.FOURTH_YEAR,
+        topics: [
+          "Advanced cellular signalling",
+          "Stem cell biology",
+          "Cellular biotechnology",
+          "Advanced microscopy",
+          "Cellular ageing",
+          "Cancer biology",
+          "Cellular interactions",
+          "Advanced molecular techniques",
+        ],
+      },
+      {
+        id: "cell-pg",
+        title: "Advanced Cellular and Molecular Biology",
+        level: COURSE_LEVELS.POSTGRADUATE,
+        topics: [
+          "Advanced cell signalling",
+          "Molecular mechanisms of disease",
+          "Stem cell research",
+          "Cellular genomics",
+          "Advanced microscopy",
+          "Cellular systems biology",
+        ],
+      },
+      {
+        id: "cell-research",
+        title: "Cell Biology Research Methods",
+        level: COURSE_LEVELS.RESEARCH,
+        topics: [
+          "Cell culture techniques",
+          "Microscopy and imaging",
+          "Cell viability assays",
+          "Cell fractionation",
+          "Molecular cell analysis",
+          "Cell biology data interpretation",
+        ],
+      },
+    ],
+  },
+];
+
+export const coreDisciplineCount = coreDisciplines.length;
+
+export function getCoreDiscipline(disciplineId) {
+  return coreDisciplines.find(
+    (discipline) => discipline.id === disciplineId
+  );
+}
+
+export function getCoreCourses() {
+  return coreDisciplines.flatMap((discipline) =>
+    discipline.courses.map((course) => ({
+      ...course,
+      disciplineId: discipline.id,
+      disciplineName: discipline.name,
+    }))
+  );
+}
+
+export function getCoreCoursesByLevel(level) {
+  return coreDisciplines.flatMap((discipline) =>
+    discipline.courses
       .filter((course) => course.level === level)
       .map((course) => ({
         ...course,
@@ -706,9 +1056,6 @@ export function getCoreCoursesByLevel(level) {
   );
 }
 
-/**
- * Get a specific course across all core disciplines.
- */
 export function getCoreCourse(courseId) {
   for (const discipline of coreDisciplines) {
     const course = discipline.courses.find(
@@ -727,94 +1074,11 @@ export function getCoreCourse(courseId) {
   return null;
 }
 
-/**
- * Convert topic-based course entries into the standard
- * BIOVERSE course structure.
- */
-export function buildCoreCourse(courseId) {
-  const course = getCoreCourse(courseId);
-
-  if (!course) return null;
-
+export function buildCoreCourse(course, discipline) {
   return createCourse({
-    metadata: {
-      id: course.id,
-      title: course.title,
-      disciplineId: course.disciplineId,
-      level: course.level,
-      category: "Core Science",
-      status: "draft",
-    },
-
-    introduction: {
-      overview: course.description || course.title,
-    },
-
-    learningObjectives: course.topics.map(
-      (topic) => `Understand and explain ${topic.toLowerCase()}.`
-    ),
-
-    modules: course.topics.map((topic, index) => ({
-      id: `${course.id}-module-${index + 1}`,
-      title: topic,
-      description: `Study of ${topic.toLowerCase()}.`,
-      order: index + 1,
-      estimatedHours: 2,
-
-      objectives: [
-        `Explain the principles of ${topic.toLowerCase()}.`,
-        `Apply relevant scientific knowledge of ${topic.toLowerCase()}.`,
-      ],
-
-      lessons: [
-        {
-          id: `${course.id}-lesson-${index + 1}`,
-          title: topic,
-          description: `An introduction to ${topic.toLowerCase()}.`,
-          order: 1,
-          type: "lecture",
-          durationMinutes: 45,
-
-          learningObjectives: [
-            `Understand ${topic.toLowerCase()}.`,
-          ],
-
-          content: {
-            introduction: "",
-            sections: [],
-            summary: "",
-            keyTerms: [],
-            importantPoints: [],
-          },
-
-          components: [],
-          learningActivities: [],
-          resources: [],
-
-          assessment: {
-            enabled: false,
-            type: "",
-            questions: [],
-          },
-
-          completionRequirements: {
-            minimumReadingProgress: 100,
-            requireAssessment: false,
-            requirePractical: false,
-          },
-        },
-      ],
-
-      practical: {
-        available: false,
-        practicalIds: [],
-      },
-
-      moduleAssessment: {
-        available: false,
-        assessmentIds: [],
-      },
-    })),
+    ...course,
+    disciplineId: discipline.id,
+    disciplineName: discipline.name,
   });
 }
 
