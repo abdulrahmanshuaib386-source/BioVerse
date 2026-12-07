@@ -1,15 +1,195 @@
+import {
+  COURSE_LEVELS,
+} from "../data/courseStructure.js";
+
+import {
+  getAllCourses,
+  getCourseById,
+  getCoursesByDiscipline,
+  getDisciplineById,
+  getAllDisciplines,
+  getCurriculumStatistics,
+  validateCurriculum,
+} from "./curriculumService.js";
+
+import {
+  loadCourseContent,
+  getAllLessons,
+  getCourseContentStatistics,
+  validateCourseContent,
+} from "./contentService.js";
+
+/* =========================================
+   LEARNING ENGINE CONSTANTS
+========================================= */
+
+export const LEARNING_LEVELS = [
+  COURSE_LEVELS.FOUNDATION,
+  COURSE_LEVELS.FIRST_YEAR,
+  COURSE_LEVELS.SECOND_YEAR,
+  COURSE_LEVELS.THIRD_YEAR,
+  COURSE_LEVELS.FOURTH_YEAR,
+  COURSE_LEVELS.POSTGRADUATE,
+  COURSE_LEVELS.RESEARCH,
+];
+
+export const LEARNING_MODES = {
+  SELF_PACED: "self_paced",
+  GUIDED: "guided",
+  REVISION: "revision",
+  PRACTICE: "practice",
+};
+
+export const LEARNING_STATUS = {
+  NOT_STARTED: "not_started",
+  IN_PROGRESS: "in_progress",
+  COMPLETED: "completed",
+};
+
+/* =========================================
+   LEARNING CATALOGUE
+========================================= */
+
+export function getLearningCatalogue() {
+  return getAllCourses();
+}
+
+export function getLearningDiscipline(disciplineId) {
+  return getDisciplineById(disciplineId);
+}
+
+export function getLearningCourses(disciplineId = "") {
+  return disciplineId
+    ? getCoursesByDiscipline(disciplineId)
+    : getAllCourses();
+}
+
+export function getLearningCourse(courseId) {
+  return getCourseById(courseId);
+}
+
+/* =========================================
+   COURSE ACCESS
+========================================= */
+
+export function openLearningCourse(courseId) {
+  const course = getCourseById(courseId);
+
+  if (!course) {
+    return null;
+  }
+
+  const content = loadCourseContent(courseId);
+
+  if (!content) {
+    return {
+      course,
+      content: null,
+      lessons: [],
+      validation: {
+        valid: false,
+        errors: ["Course content could not be loaded."],
+      },
+    };
+  }
+
+  return {
+    course,
+    content,
+    lessons: getAllLessons(content),
+    validation: validateCourseContent(content),
+  };
+}
+
+export function inspectLearningCourse(courseId) {
+  const result = openLearningCourse(courseId);
+
+  if (!result) {
+    return null;
+  }
+
+  return {
+    course: result.course,
+    disciplineId: result.course.disciplineId,
+    disciplineName: result.course.disciplineName,
+    level: result.course.level,
+    statistics: result.content
+      ? getCourseContentStatistics(result.content)
+      : {
+          totalModules: 0,
+          totalLessons: 0,
+          totalComponents: 0,
+          totalResources: 0,
+          totalDuration: 0,
+        },
+    validation: result.validation,
+  };
+}
+
+/* =========================================
+   LESSON SEARCH
+========================================= */
+
+export function findLearningLessons(query = "") {
+  const term = String(query).trim().toLowerCase();
+
+  if (!term) {
+    return [];
+  }
+
+  const results = [];
+
+  getAllCourses().forEach((course) => {
+    const content = loadCourseContent(course.id);
+
+    if (!content) return;
+
+    getAllLessons(content).forEach((lesson) => {
+      const searchableText = [
+        lesson.title,
+        lesson.description,
+        lesson.type,
+        lesson.moduleTitle,
+        ...(lesson.objectives || []),
+        ...(lesson.components || []).map((component) =>
+          [
+            component.title,
+            component.content,
+            component.description,
+          ]
+            .filter(Boolean)
+            .join(" ")
+        ),
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      if (searchableText.includes(term)) {
+        results.push({
+          ...lesson,
+          courseId: course.id,
+          courseTitle: course.title,
+          disciplineId: course.disciplineId,
+          disciplineName: course.disciplineName,
+        });
+      }
+    });
+  });
+
+  return results;
+}
+
 /* =========================================
    LESSON NAVIGATION
 ========================================= */
 
 export function getCourseLessons(courseId) {
-  const course = getCourseById(courseId);
-
-  if (!course) return [];
-
   const content = loadCourseContent(courseId);
 
-  return content?.lessons || [];
+  if (!content) return [];
+
+  return getAllLessons(content);
 }
 
 export function getNextLesson(courseId, currentLessonId) {
@@ -70,6 +250,22 @@ export function createLearningSession({
     throw new Error("User ID and course ID are required.");
   }
 
+  if (!getCourseById(courseId)) {
+    throw new Error("The requested course does not exist.");
+  }
+
+  if (!Object.values(LEARNING_MODES).includes(mode)) {
+    throw new Error("Invalid learning mode.");
+  }
+
+  if (lessonId) {
+    const lessons = getCourseLessons(courseId);
+
+    if (!lessons.some((lesson) => lesson.id === lessonId)) {
+      throw new Error("The requested lesson does not exist.");
+    }
+  }
+
   return {
     id: `session-${Date.now()}-${Math.random()
       .toString(36)
@@ -94,10 +290,16 @@ export function finishLearningSession(session) {
     ...session,
     status: LEARNING_STATUS.COMPLETED,
     completedAt: new Date().toISOString(),
+    durationSeconds: calculateSessionDuration(
+      session.startedAt
+    ),
   };
 }
 
-export function calculateSessionDuration(startedAt, endedAt = new Date()) {
+export function calculateSessionDuration(
+  startedAt,
+  endedAt = new Date()
+) {
   const start = new Date(startedAt).getTime();
   const end = new Date(endedAt).getTime();
 
@@ -105,7 +307,10 @@ export function calculateSessionDuration(startedAt, endedAt = new Date()) {
     return 0;
   }
 
-  return Math.max(0, Math.floor((end - start) / 1000));
+  return Math.max(
+    0,
+    Math.floor((end - start) / 1000)
+  );
 }
 
 /* =========================================
@@ -118,32 +323,40 @@ export function calculateLearningProgress({
   totalCourses = 0,
   completedCourses = 0,
 } = {}) {
-  const lessonPercentage =
-    totalLessons > 0
-      ? (completedLessons / totalLessons) * 100
-      : 0;
+  const safeTotalLessons = Math.max(0, Number(totalLessons) || 0);
+  const safeCompletedLessons = Math.min(
+    safeTotalLessons,
+    Math.max(0, Number(completedLessons) || 0)
+  );
 
-  const coursePercentage =
-    totalCourses > 0
-      ? (completedCourses / totalCourses) * 100
-      : 0;
+  const safeTotalCourses = Math.max(0, Number(totalCourses) || 0);
+  const safeCompletedCourses = Math.min(
+    safeTotalCourses,
+    Math.max(0, Number(completedCourses) || 0)
+  );
 
   return {
-    totalLessons,
-    completedLessons,
-    remainingLessons: Math.max(
-      0,
-      totalLessons - completedLessons
-    ),
-    lessonPercentage: Math.round(lessonPercentage),
+    totalLessons: safeTotalLessons,
+    completedLessons: safeCompletedLessons,
+    remainingLessons:
+      safeTotalLessons - safeCompletedLessons,
+    lessonPercentage:
+      safeTotalLessons > 0
+        ? Math.round(
+            (safeCompletedLessons / safeTotalLessons) * 100
+          )
+        : 0,
 
-    totalCourses,
-    completedCourses,
-    remainingCourses: Math.max(
-      0,
-      totalCourses - completedCourses
-    ),
-    coursePercentage: Math.round(coursePercentage),
+    totalCourses: safeTotalCourses,
+    completedCourses: safeCompletedCourses,
+    remainingCourses:
+      safeTotalCourses - safeCompletedCourses,
+    coursePercentage:
+      safeTotalCourses > 0
+        ? Math.round(
+            (safeCompletedCourses / safeTotalCourses) * 100
+          )
+        : 0,
   };
 }
 
@@ -235,9 +448,39 @@ export function getRecommendedNextCourses({
         course.level
       );
 
-      return courseLevel === -1 || courseLevel <= levelIndex + 1;
+      return (
+        courseLevel === -1 ||
+        courseLevel <= levelIndex + 1
+      );
     })
     .slice(0, Math.max(0, limit));
+}
+
+/* =========================================
+   LEARNING ENGINE STATISTICS
+========================================= */
+
+export function getLearningEngineStatistics() {
+  const curriculum = getCurriculumStatistics();
+
+  const totalLessons = getAllCourses().reduce(
+    (total, course) => {
+      const content = loadCourseContent(course.id);
+
+      return total + (
+        content ? getAllLessons(content).length : 0
+      );
+    },
+    0
+  );
+
+  return {
+    ...curriculum,
+    totalLessons,
+    totalLearningLevels: LEARNING_LEVELS.length,
+    totalDisciplines: getAllDisciplines().length,
+    curriculumValidation: validateCurriculum(),
+  };
 }
 
 /* =========================================
@@ -253,6 +496,8 @@ export function validateLearningSession(session) {
 
   if (!session?.courseId) {
     errors.push("Course ID is required.");
+  } else if (!getCourseById(session.courseId)) {
+    errors.push("The selected course does not exist.");
   }
 
   if (
@@ -269,6 +514,16 @@ export function validateLearningSession(session) {
     errors.push("Invalid learning status.");
   }
 
+  if (
+    session?.lessonId &&
+    session?.courseId &&
+    !getCourseLessons(session.courseId).some(
+      (lesson) => lesson.id === session.lessonId
+    )
+  ) {
+    errors.push("The selected lesson does not exist.");
+  }
+
   return {
     valid: errors.length === 0,
     errors,
@@ -276,7 +531,7 @@ export function validateLearningSession(session) {
 }
 
 /* =========================================
-   LEARNING ENGINE EXPORTS
+   LEARNING ENGINE CONSTANTS
 ========================================= */
 
 export const LEARNING_ENGINE_CONSTANTS = {
@@ -284,6 +539,10 @@ export const LEARNING_ENGINE_CONSTANTS = {
   LEARNING_MODES,
   LEARNING_STATUS,
 };
+
+/* =========================================
+   DEFAULT EXPORT
+========================================= */
 
 export default {
   LEARNING_LEVELS,
@@ -314,257 +573,4 @@ export default {
   getRecommendedNextCourses,
 
   validateLearningSession,
-};import {
-  getAllPracticals,
-  getPracticalById,
-  getPracticalsByDiscipline,
-  getPracticalsByCategory,
-  getPracticalsByLevel,
-  searchPracticals,
-  getPracticalStatistics,
-  validatePracticals,
-} from "../data/practicalContent.js";
-
-import {
-  ASSESSMENT_TYPES,
-  QUESTION_TYPES,
-  DIFFICULTY_LEVELS,
-  createAssessment,
-  generateAssessment,
-  getAllQuestions,
-  getQuestionById,
-  getQuestionsByDiscipline,
-  getQuestionsByCourse,
-  getQuestionsByDifficulty,
-  getQuestionsByType,
-  searchQuestions,
-  calculateAssessmentScore,
-  validateAssessment,
-} from "../data/assessmentContent.js";
-
-export const PRACTICAL_STATUS = {
-  NOT_STARTED: "not_started",
-  IN_PROGRESS: "in_progress",
-  COMPLETED: "completed",
 };
-
-export const ASSESSMENT_ATTEMPT_STATUS = {
-  NOT_STARTED: "not_started",
-  IN_PROGRESS: "in_progress",
-  SUBMITTED: "submitted",
-  GRADED: "graded",
-};
-
-/* PRACTICAL DISCOVERY */
-
-export function getPracticalLibrary() {
-  return getAllPracticals();
-}
-
-export function findPractical(practicalId) {
-  return getPracticalById(practicalId);
-}
-
-export function browsePracticals({
-  disciplineId = "",
-  category = "",
-  level = "",
-  search = "",
-} = {}) {
-  let results = getAllPracticals();
-
-  if (disciplineId) {
-    results = results.filter(
-      (item) =>
-        item.disciplineId === disciplineId ||
-        item.disciplineIds?.includes(disciplineId)
-    );
-  }
-
-  if (category) {
-    results = results.filter(
-      (item) => item.category === category
-    );
-  }
-
-  if (level) {
-    results = results.filter(
-      (item) =>
-        item.level === level ||
-        item.levels?.includes(level)
-    );
-  }
-
-  if (search.trim()) {
-    const matches = new Set(
-      searchPracticals(search).map((item) => item.id)
-    );
-
-    results = results.filter(
-      (item) => matches.has(item.id)
-    );
-  }
-
-  return results;
-}
-
-export function getPracticalOverview() {
-  return {
-    total: getAllPracticals().length,
-    statistics: getPracticalStatistics(),
-    validation: validatePracticals(),
-  };
-}
-
-/* PRACTICAL SESSION MANAGEMENT */
-
-export function createPracticalSession({
-  userId,
-  practicalId,
-} = {}) {
-  if (!userId || !practicalId) {
-    throw new Error(
-      "User ID and practical ID are required."
-    );
-  }
-
-  const practical = getPracticalById(practicalId);
-
-  if (!practical) {
-    throw new Error("Practical guide not found.");
-  }
-
-  return {
-    id: `practical-session-${Date.now()}`,
-    userId,
-    practicalId,
-    status: PRACTICAL_STATUS.IN_PROGRESS,
-    startedAt: new Date().toISOString(),
-    completedAt: null,
-    observations: "",
-    notes: "",
-    reflection: "",
-  };
-}
-
-export function updatePracticalSession(
-  session,
-  updates = {}
-) {
-  if (!session?.id) {
-    throw new Error("A valid practical session is required.");
-  }
-
-  const allowedFields = [
-    "observations",
-    "notes",
-    "reflection",
-  ];
-
-  const safeUpdates = {};
-
-  allowedFields.forEach((field) => {
-    if (Object.prototype.hasOwnProperty.call(updates, field)) {
-      safeUpdates[field] = updates[field];
-    }
-  });
-
-  return {
-    ...session,
-    ...safeUpdates,
-    updatedAt: new Date().toISOString(),
-  };
-}
-
-export function completePracticalSession(session) {
-  if (!session?.id) {
-    throw new Error("A valid practical session is required.");
-  }
-
-  return {
-    ...session,
-    status: PRACTICAL_STATUS.COMPLETED,
-    completedAt: new Date().toISOString(),
-  };
-}
-
-/* ASSESSMENT DISCOVERY */
-
-export function getAssessmentLibrary() {
-  return getAllQuestions();
-}
-
-export function findAssessmentQuestion(questionId) {
-  return getQuestionById(questionId);
-}
-
-export function browseAssessmentQuestions({
-  disciplineId = "",
-  courseId = "",
-  difficulty = "",
-  type = "",
-  search = "",
-} = {}) {
-  let results = getAllQuestions();
-
-  if (disciplineId) {
-    results = results.filter(
-      (question) =>
-        question.disciplineId === disciplineId
-    );
-  }
-
-  if (courseId) {
-    results = results.filter(
-      (question) => question.courseId === courseId
-    );
-  }
-
-  if (difficulty) {
-    results = results.filter(
-      (question) => question.difficulty === difficulty
-    );
-  }
-
-  if (type) {
-    results = results.filter(
-      (question) => question.type === type
-    );
-  }
-
-  if (search.trim()) {
-    const matches = new Set(
-      searchQuestions(search).map((question) => question.id)
-    );
-
-    results = results.filter(
-      (question) => matches.has(question.id)
-    );
-  }
-
-  return results;
-}
-
-/* ASSESSMENT CREATION */
-
-export function buildPracticeAssessment(options = {}) {
-  const assessment = generateAssessment({
-    ...options,
-    type: options.type || ASSESSMENT_TYPES.PRACTICE,
-  });
-
-  const validation = validateAssessment(assessment);
-
-  return {
-    assessment,
-    validation,
-  };
-}
-
-export function getAssessmentQuestions(assessmentId, assessments = []) {
-  const assessment = assessments.find(
-    (item) => item.id === assessmentId
-  );
-
-  return assessment?.questions || [];
-}
