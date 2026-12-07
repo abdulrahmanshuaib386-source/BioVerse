@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -8,6 +8,7 @@ import {
   UserRound,
   ChevronDown,
   LogOut,
+  X,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -21,6 +22,8 @@ export default function Topbar({
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [signingOut, setSigningOut] = useState(false);
+
+  const searchInputRef = useRef(null);
 
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
@@ -39,6 +42,20 @@ export default function Topbar({
     }
 
     setSearchOpen(false);
+  }
+
+  function toggleMobileSearch() {
+    setSearchOpen((previous) => {
+      const next = !previous;
+
+      if (next) {
+        setTimeout(() => {
+          searchInputRef.current?.focus();
+        }, 0);
+      }
+
+      return next;
+    });
   }
 
   async function handleSignOut() {
@@ -82,6 +99,11 @@ export default function Topbar({
     user?.email?.split("@")[0] ||
     "Student";
 
+  const avatarUrl =
+    user?.user_metadata?.avatar_url ||
+    user?.user_metadata?.picture ||
+    null;
+
   return (
     <header className="bioverse-topbar">
       <div className="topbar-left">
@@ -102,9 +124,7 @@ export default function Topbar({
 
       <div className="topbar-actions">
         <form
-          className={`topbar-search ${
-            searchOpen ? "search-open" : ""
-          }`}
+          className="topbar-search"
           onSubmit={handleSearch}
         >
           <Search size={18} />
@@ -123,11 +143,17 @@ export default function Topbar({
         <button
           type="button"
           className="topbar-mobile-search"
-          onClick={() => setSearchOpen(!searchOpen)}
-          aria-label="Toggle search"
+          onClick={toggleMobileSearch}
+          aria-label={
+            searchOpen ? "Close search" : "Open search"
+          }
           aria-expanded={searchOpen}
         >
-          <Search size={20} />
+          {searchOpen ? (
+            <X size={20} />
+          ) : (
+            <Search size={20} />
+          )}
         </button>
 
         <button
@@ -146,7 +172,15 @@ export default function Topbar({
           aria-label="Open profile"
         >
           <span className="topbar-avatar">
-            <UserRound size={19} />
+            {avatarUrl ? (
+              <img
+                src={avatarUrl}
+                alt=""
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <UserRound size={19} />
+            )}
           </span>
 
           <span className="topbar-profile-name">
@@ -161,8 +195,10 @@ export default function Topbar({
           className="topbar-signout"
           onClick={handleSignOut}
           disabled={signingOut}
-          aria-label="Sign out"
-          title="Sign out"
+          aria-label={
+            signingOut ? "Signing out" : "Sign out of BIOVERSE"
+          }
+          title={signingOut ? "Signing out..." : "Sign out"}
         >
           <LogOut size={19} />
         </button>
@@ -176,13 +212,13 @@ export default function Topbar({
           <Search size={18} />
 
           <input
+            ref={searchInputRef}
             type="search"
             placeholder="Search BIOVERSE..."
             value={searchValue}
             onChange={(event) =>
               setSearchValue(event.target.value)
             }
-            autoFocus
             aria-label="Search BIOVERSE"
           />
 
