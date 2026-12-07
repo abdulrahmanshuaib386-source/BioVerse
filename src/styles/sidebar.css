@@ -1,9 +1,9 @@
 .bioverse-sidebar {
   width: 265px;
-  height: calc(100vh - 76px);
-  height: calc(100dvh - 76px);
+  height: 100vh;
+  height: 100dvh;
   position: sticky;
-  top: 76px;
+  top: 0;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
