@@ -1,17 +1,23 @@
-import React, { Suspense, lazy } from "react";
+import React, {
+  Suspense,
+  lazy,
+  useState,
+} from "react";
 
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
-  NavLink,
   Link,
 } from "react-router-dom";
+
+import { Menu } from "lucide-react";
 
 import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoadingScreen from "./components/LoadingScreen";
+import Sidebar from "./components/Sidebar";
 
 const AuthPage = lazy(() => import("./pages/Auth.jsx"));
 const LandingPage = lazy(() => import("./pages/Landing.jsx"));
@@ -40,24 +46,6 @@ const pages = Object.entries(pageFiles)
     };
   });
 
-const navigation = [
-  { label: "Dashboard", path: "/dashboard" },
-  { label: "Disciplines", path: "/disciplines" },
-  { label: "Courses", path: "/courses" },
-  { label: "Learning Pathways", path: "/pathways" },
-  { label: "Laboratory", path: "/laboratory" },
-  { label: "Sample Identification", path: "/identification" },
-  { label: "Scientific Calculators", path: "/calculators" },
-  { label: "Assessments", path: "/assessments" },
-  { label: "Research Workspace", path: "/research" },
-  { label: "Research Library", path: "/library" },
-  { label: "AI Science Tutor", path: "/ai-tutor" },
-  { label: "Achievements", path: "/achievements" },
-  { label: "Notifications", path: "/notifications" },
-  { label: "My Profile", path: "/profile" },
-  { label: "Settings", path: "/settings" },
-];
-
 function AppLoading() {
   return <LoadingScreen />;
 }
@@ -83,58 +71,47 @@ function NotFound() {
 
 function DashboardLayout({ PageComponent }) {
   const { user, signOut } = useAuth();
-
-  const availablePages = navigation.filter((item) =>
-    pages.some((page) => page.path === item.path)
-  );
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   async function handleSignOut() {
-    await signOut();
+    const { error } = await signOut();
+
+    if (error) {
+      console.error("BIOVERSE sign-out error:", error.message);
+    }
+  }
+
+  function closeSidebar() {
+    setSidebarOpen(false);
   }
 
   return (
     <div style={styles.app}>
-      <aside style={styles.sidebar}>
-        <Link to="/dashboard" style={styles.brand}>
-          <h2>BIOVERSE</h2>
-
-          <small>
-            Explore Life. Understand Science.
-          </small>
-        </Link>
-
-        <nav style={styles.navigation}>
-          {availablePages.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              style={({ isActive }) => ({
-                ...styles.navLink,
-                ...(isActive ? styles.activeLink : {}),
-              })}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          onClick={handleSignOut}
-          style={styles.logout}
-        >
-          Sign Out
-        </button>
-      </aside>
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={closeSidebar}
+      />
 
       <main style={styles.main}>
         <header style={styles.header}>
-          <div>
-            <strong>BIOVERSE Learning Platform</strong>
+          <div style={styles.headerLeft}>
+            <button
+              type="button"
+              className="dashboard-menu-toggle"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={sidebarOpen}
+            >
+              <Menu size={23} />
+            </button>
 
-            <p style={styles.subtitle}>
-              Explore. Learn. Discover.
-            </p>
+            <div>
+              <strong>BIOVERSE Learning Platform</strong>
+
+              <p style={styles.subtitle}>
+                Explore. Learn. Discover.
+              </p>
+            </div>
           </div>
 
           <div style={styles.userInfo}>
@@ -157,6 +134,29 @@ function DashboardLayout({ PageComponent }) {
           Explore Life. Understand Science.
         </footer>
       </main>
+
+      <style>
+        {`
+          .dashboard-menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e2eae5;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #174b3e;
+            cursor: pointer;
+          }
+
+          @media (max-width: 850px) {
+            .dashboard-menu-toggle {
+              display: flex;
+            }
+          }
+        `}
+      </style>
     </div>
   );
 }
@@ -164,7 +164,6 @@ function DashboardLayout({ PageComponent }) {
 function AppRoutes() {
   return (
     <Routes>
-      {/* Public landing page */}
       <Route
         path="/"
         element={
@@ -174,7 +173,6 @@ function AppRoutes() {
         }
       />
 
-      {/* Authentication */}
       <Route
         path="/auth"
         element={
@@ -184,13 +182,11 @@ function AppRoutes() {
         }
       />
 
-      {/* Backward-compatible landing URL */}
       <Route
         path="/landing"
         element={<Navigate to="/" replace />}
       />
 
-      {/* Protected application pages */}
       {pages.map(({ path, Component }) => (
         <Route
           key={path}
@@ -205,7 +201,6 @@ function AppRoutes() {
         />
       ))}
 
-      {/* Unknown routes */}
       <Route
         path="*"
         element={<NotFound />}
@@ -226,57 +221,10 @@ const styles = {
   app: {
     display: "flex",
     minHeight: "100vh",
+    minHeight: "100dvh",
     background: "#f7faf8",
     color: "#25332e",
     fontFamily: '"DM Sans", sans-serif',
-  },
-
-  sidebar: {
-    width: "250px",
-    minWidth: "250px",
-    background: "#123d32",
-    color: "#ffffff",
-    padding: "24px 16px",
-    display: "flex",
-    flexDirection: "column",
-  },
-
-  brand: {
-    marginBottom: "30px",
-    color: "#ffffff",
-    textDecoration: "none",
-  },
-
-  navigation: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "6px",
-  },
-
-  navLink: {
-    color: "#d9e9e1",
-    textDecoration: "none",
-    padding: "12px",
-    borderRadius: "7px",
-    fontSize: "13px",
-    transition: "background 0.2s",
-  },
-
-  activeLink: {
-    background: "#247b60",
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-
-  logout: {
-    marginTop: "auto",
-    padding: "12px",
-    border: "none",
-    borderRadius: "7px",
-    background: "#e5f2eb",
-    color: "#123d32",
-    cursor: "pointer",
-    fontWeight: "bold",
   },
 
   main: {
@@ -287,7 +235,8 @@ const styles = {
   },
 
   header: {
-    padding: "20px 25px",
+    minHeight: "76px",
+    padding: "15px 25px",
     background: "#ffffff",
     borderBottom: "1px solid #e2eae5",
     display: "flex",
@@ -295,6 +244,12 @@ const styles = {
     justifyContent: "space-between",
     gap: "15px",
     flexWrap: "wrap",
+  },
+
+  headerLeft: {
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
   },
 
   subtitle: {
@@ -311,6 +266,7 @@ const styles = {
 
   content: {
     flex: 1,
+    minWidth: 0,
     padding: "25px",
     overflowX: "auto",
   },
