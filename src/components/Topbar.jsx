@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
   Menu,
   Search,
   Bell,
   UserRound,
   ChevronDown,
+  LogOut,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -18,11 +20,12 @@ export default function Topbar({
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
 
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
   const navigate = useNavigate();
 
-  function handleSearch(event) {
+  async function handleSearch(event) {
     event.preventDefault();
 
     const query = searchValue.trim();
@@ -36,6 +39,42 @@ export default function Topbar({
     }
 
     setSearchOpen(false);
+  }
+
+  async function handleSignOut() {
+    if (signingOut) return;
+
+    setSigningOut(true);
+
+    try {
+      const { error } = await signOut();
+
+      if (error) {
+        console.error(
+          "BIOVERSE sign-out error:",
+          error.message
+        );
+
+        window.alert(
+          "Unable to sign out. Please try again."
+        );
+
+        return;
+      }
+
+      navigate("/auth", { replace: true });
+    } catch (error) {
+      console.error(
+        "BIOVERSE sign-out error:",
+        error
+      );
+
+      window.alert(
+        "Something went wrong while signing out."
+      );
+    } finally {
+      setSigningOut(false);
+    }
   }
 
   const displayName =
@@ -63,7 +102,9 @@ export default function Topbar({
 
       <div className="topbar-actions">
         <form
-          className={`topbar-search ${searchOpen ? "search-open" : ""}`}
+          className={`topbar-search ${
+            searchOpen ? "search-open" : ""
+          }`}
           onSubmit={handleSearch}
         >
           <Search size={18} />
@@ -72,7 +113,9 @@ export default function Topbar({
             type="search"
             placeholder="Search BIOVERSE..."
             value={searchValue}
-            onChange={(event) => setSearchValue(event.target.value)}
+            onChange={(event) =>
+              setSearchValue(event.target.value)
+            }
             aria-label="Search BIOVERSE"
           />
         </form>
@@ -82,6 +125,7 @@ export default function Topbar({
           className="topbar-mobile-search"
           onClick={() => setSearchOpen(!searchOpen)}
           aria-label="Toggle search"
+          aria-expanded={searchOpen}
         >
           <Search size={20} />
         </button>
@@ -98,8 +142,8 @@ export default function Topbar({
         <button
           type="button"
           className="topbar-profile"
-          onClick={() => navigate("/settings")}
-          aria-label="Open profile and settings"
+          onClick={() => navigate("/profile")}
+          aria-label="Open profile"
         >
           <span className="topbar-avatar">
             <UserRound size={19} />
@@ -110,6 +154,17 @@ export default function Topbar({
           </span>
 
           <ChevronDown size={15} />
+        </button>
+
+        <button
+          type="button"
+          className="topbar-signout"
+          onClick={handleSignOut}
+          disabled={signingOut}
+          aria-label="Sign out"
+          title="Sign out"
+        >
+          <LogOut size={19} />
         </button>
       </div>
 
@@ -124,12 +179,16 @@ export default function Topbar({
             type="search"
             placeholder="Search BIOVERSE..."
             value={searchValue}
-            onChange={(event) => setSearchValue(event.target.value)}
+            onChange={(event) =>
+              setSearchValue(event.target.value)
+            }
             autoFocus
             aria-label="Search BIOVERSE"
           />
 
-          <button type="submit">Search</button>
+          <button type="submit">
+            Search
+          </button>
         </form>
       )}
     </header>
