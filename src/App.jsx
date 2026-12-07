@@ -13,8 +13,6 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import { useAuth } from "./context/AuthContext";
-
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoadingScreen from "./components/LoadingScreen";
 import Sidebar from "./components/Sidebar";
@@ -27,8 +25,8 @@ const LandingPage = lazy(() => import("./pages/Landing.jsx"));
 
 const pageFiles = import.meta.glob("./pages/**/*.jsx");
 
-const toSlug = (filename) =>
-  filename
+const toSlug = (segment) =>
+  segment
     .replace(/\.jsx$/i, "")
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
     .replace(/_/g, "-")
@@ -37,14 +35,21 @@ const toSlug = (filename) =>
 const pages = Object.entries(pageFiles)
   .filter(
     ([path]) =>
-      !path.endsWith("/Auth.jsx") &&
-      !path.endsWith("/Landing.jsx")
+      path !== "./pages/Auth.jsx" &&
+      path !== "./pages/Landing.jsx"
   )
   .map(([path, loader]) => {
-    const filename = path.split("/").pop();
+    const relativePath = path
+      .replace("./pages/", "")
+      .replace(/\.jsx$/i, "");
+
+    const routePath = relativePath
+      .split("/")
+      .map(toSlug)
+      .join("/");
 
     return {
-      path: `/${toSlug(filename)}`,
+      path: `/${routePath}`,
       Component: lazy(loader),
     };
   });
