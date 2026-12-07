@@ -1390,3 +1390,64 @@ h3 {
   }
 
 }
+.bioverse-app {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f7faf8;
+  color: #25332e;
+  font-family: "DM Sans", sans-serif;
+}
+
+.bioverse-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bioverse-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+  overflow-x: auto;
+}
+
+.bioverse-footer {
+  padding: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: #718078;
+}
+
+.bioverse-not-found {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.not-found-code {
+  font-size: 65px;
+  font-weight: 800;
+  color: #247b60;
+}
+
+.not-found-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #123d32;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .bioverse-content {
+    padding: 16px;
+  }
+}
