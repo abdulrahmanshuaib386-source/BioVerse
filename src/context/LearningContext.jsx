@@ -31,17 +31,18 @@ export function LearningProvider({ children }) {
     setError(null);
 
     try {
-      const [enrolmentResult, progressResult] = await Promise.all([
-        supabase
-          .from("course_enrolments")
-          .select("*")
-          .eq("user_id", user.id),
+      const [enrolmentResult, progressResult] =
+        await Promise.all([
+          supabase
+            .from("course_enrollments")
+            .select("*")
+            .eq("user_id", user.id),
 
-        supabase
-          .from("lesson_progress")
-          .select("*")
-          .eq("user_id", user.id),
-      ]);
+          supabase
+            .from("lesson_progress")
+            .select("*")
+            .eq("user_id", user.id),
+        ]);
 
       if (enrolmentResult.error) {
         throw enrolmentResult.error;
@@ -54,7 +55,9 @@ export function LearningProvider({ children }) {
       setEnrolments(enrolmentResult.data || []);
       setLessonProgress(progressResult.data || []);
     } catch (err) {
-      setError(err.message || "Unable to load learning progress.");
+      setError(
+        err.message || "Unable to load learning progress."
+      );
     } finally {
       setLoading(false);
     }
@@ -67,7 +70,7 @@ export function LearningProvider({ children }) {
   const completedLessons = useMemo(
     () =>
       lessonProgress.filter(
-        (item) => item.is_completed === true
+        (item) => item.completed === true
       ),
     [lessonProgress]
   );
@@ -85,26 +88,20 @@ export function LearningProvider({ children }) {
     (courseId, courseLessonCount) => {
       if (!courseId || !courseLessonCount) return 0;
 
-      const courseEnrolment = enrolments.find(
-        (item) => item.course_id === courseId
-      );
-
       const completedForCourse = lessonProgress.filter(
         (item) =>
           item.course_id === courseId &&
-          item.is_completed === true
+          item.completed === true
       ).length;
-
-      const completedCount =
-        courseEnrolment?.completed_lessons ??
-        completedForCourse;
 
       return Math.min(
         100,
-        Math.round((completedCount / courseLessonCount) * 100)
+        Math.round(
+          (completedForCourse / courseLessonCount) * 100
+        )
       );
     },
-    [enrolments, lessonProgress]
+    [lessonProgress]
   );
 
   const isLessonCompleted = useCallback(
@@ -112,7 +109,7 @@ export function LearningProvider({ children }) {
       lessonProgress.some(
         (item) =>
           item.lesson_id === lessonId &&
-          item.is_completed === true
+          item.completed === true
       ),
     [lessonProgress]
   );
@@ -141,7 +138,7 @@ export function useLearning() {
 
   if (!context) {
     throw new Error(
-      "useLearning must be used inside LearningProvider"
+      "useLearning must be used inside LearningProvider."
     );
   }
 
