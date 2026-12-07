@@ -1,10 +1,12 @@
 import React, { Suspense, lazy } from "react";
+
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
   NavLink,
+  Link,
 } from "react-router-dom";
 
 import { useAuth } from "./context/AuthContext";
@@ -12,6 +14,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import LoadingScreen from "./components/LoadingScreen";
 
 const AuthPage = lazy(() => import("./pages/Auth.jsx"));
+const LandingPage = lazy(() => import("./pages/Landing.jsx"));
 
 const pageFiles = import.meta.glob("./pages/**/*.jsx");
 
@@ -23,7 +26,11 @@ const toSlug = (filename) =>
     .toLowerCase();
 
 const pages = Object.entries(pageFiles)
-  .filter(([path]) => !path.endsWith("/Auth.jsx"))
+  .filter(
+    ([path]) =>
+      !path.endsWith("/Auth.jsx") &&
+      !path.endsWith("/Landing.jsx")
+  )
   .map(([path, loader]) => {
     const filename = path.split("/").pop();
 
@@ -47,6 +54,7 @@ const navigation = [
   { label: "AI Science Tutor", path: "/ai-tutor" },
   { label: "Achievements", path: "/achievements" },
   { label: "Notifications", path: "/notifications" },
+  { label: "My Profile", path: "/profile" },
   { label: "Settings", path: "/settings" },
 ];
 
@@ -56,12 +64,19 @@ function AppLoading() {
 
 function NotFound() {
   return (
-    <div style={styles.message}>
-      <h2>Page not found</h2>
-      <p>The requested BIOVERSE page does not exist.</p>
-      <NavLink to="/dashboard">
-        Return to Dashboard
-      </NavLink>
+    <div style={styles.notFound}>
+      <span style={styles.notFoundCode}>404</span>
+
+      <h1>Page not found</h1>
+
+      <p>
+        The page you are looking for does not exist
+        or may have been moved.
+      </p>
+
+      <Link to="/" style={styles.homeButton}>
+        Return Home
+      </Link>
     </div>
   );
 }
@@ -73,13 +88,20 @@ function DashboardLayout({ PageComponent }) {
     pages.some((page) => page.path === item.path)
   );
 
+  async function handleSignOut() {
+    await signOut();
+  }
+
   return (
     <div style={styles.app}>
       <aside style={styles.sidebar}>
-        <div style={styles.brand}>
+        <Link to="/dashboard" style={styles.brand}>
           <h2>BIOVERSE</h2>
-          <small>Explore Life. Understand Science.</small>
-        </div>
+
+          <small>
+            Explore Life. Understand Science.
+          </small>
+        </Link>
 
         <nav style={styles.navigation}>
           {availablePages.map((item) => (
@@ -98,7 +120,7 @@ function DashboardLayout({ PageComponent }) {
 
         <button
           type="button"
-          onClick={signOut}
+          onClick={handleSignOut}
           style={styles.logout}
         >
           Sign Out
@@ -107,20 +129,27 @@ function DashboardLayout({ PageComponent }) {
 
       <main style={styles.main}>
         <header style={styles.header}>
-          <strong>BIOVERSE Learning Platform</strong>
-          <p style={styles.email}>
+          <div>
+            <strong>BIOVERSE Learning Platform</strong>
+
+            <p style={styles.subtitle}>
+              Explore. Learn. Discover.
+            </p>
+          </div>
+
+          <div style={styles.userInfo}>
             {user?.email || "Welcome to BIOVERSE"}
-          </p>
+          </div>
         </header>
 
         <section style={styles.content}>
-          {PageComponent ? (
-            <Suspense fallback={<AppLoading />}>
+          <Suspense fallback={<AppLoading />}>
+            {PageComponent ? (
               <PageComponent />
-            </Suspense>
-          ) : (
-            <NotFound />
-          )}
+            ) : (
+              <NotFound />
+            )}
+          </Suspense>
         </section>
 
         <footer style={styles.footer}>
@@ -130,9 +159,22 @@ function DashboardLayout({ PageComponent }) {
       </main>
     </div>
   );
-}function AppRoutes() {
+}
+
+function AppRoutes() {
   return (
     <Routes>
+      {/* Public landing page */}
+      <Route
+        path="/"
+        element={
+          <Suspense fallback={<AppLoading />}>
+            <LandingPage />
+          </Suspense>
+        }
+      />
+
+      {/* Authentication */}
       <Route
         path="/auth"
         element={
@@ -142,11 +184,13 @@ function DashboardLayout({ PageComponent }) {
         }
       />
 
+      {/* Backward-compatible landing URL */}
       <Route
-        path="/"
-        element={<Navigate to="/dashboard" replace />}
+        path="/landing"
+        element={<Navigate to="/" replace />}
       />
 
+      {/* Protected application pages */}
       {pages.map(({ path, Component }) => (
         <Route
           key={path}
@@ -161,6 +205,7 @@ function DashboardLayout({ PageComponent }) {
         />
       ))}
 
+      {/* Unknown routes */}
       <Route
         path="*"
         element={<NotFound />}
@@ -169,13 +214,13 @@ function DashboardLayout({ PageComponent }) {
   );
 }
 
-const App = () => {
+export default function App() {
   return (
     <BrowserRouter>
       <AppRoutes />
     </BrowserRouter>
   );
-};
+}
 
 const styles = {
   app: {
@@ -198,6 +243,8 @@ const styles = {
 
   brand: {
     marginBottom: "30px",
+    color: "#ffffff",
+    textDecoration: "none",
   },
 
   navigation: {
@@ -243,12 +290,23 @@ const styles = {
     padding: "20px 25px",
     background: "#ffffff",
     borderBottom: "1px solid #e2eae5",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "15px",
+    flexWrap: "wrap",
   },
 
-  email: {
-    margin: "6px 0 0",
+  subtitle: {
+    margin: "5px 0 0",
+    fontSize: "12px",
+    color: "#718078",
+  },
+
+  userInfo: {
     fontSize: "13px",
     color: "#718078",
+    overflowWrap: "anywhere",
   },
 
   content: {
@@ -264,11 +322,29 @@ const styles = {
     color: "#718078",
   },
 
-  message: {
-    padding: "30px",
-    background: "#ffffff",
-    borderRadius: "10px",
+  notFound: {
+    minHeight: "75vh",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    textAlign: "center",
+    padding: "25px",
+  },
+
+  notFoundCode: {
+    fontSize: "65px",
+    fontWeight: "800",
+    color: "#247b60",
+  },
+
+  homeButton: {
+    display: "inline-block",
+    marginTop: "15px",
+    padding: "12px 22px",
+    borderRadius: "8px",
+    background: "#123d32",
+    color: "#ffffff",
+    textDecoration: "none",
   },
 };
-
-export default App;
