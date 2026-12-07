@@ -11,6 +11,13 @@
   font-family: "DM Sans", sans-serif;
   position: relative;
   z-index: 500;
+  box-sizing: border-box;
+}
+
+.bioverse-topbar *,
+.bioverse-topbar *::before,
+.bioverse-topbar *::after {
+  box-sizing: border-box;
 }
 
 .topbar-left,
@@ -20,7 +27,12 @@
 }
 
 .topbar-left {
+  min-width: 0;
   gap: 15px;
+}
+
+.topbar-page-title {
+  min-width: 0;
 }
 
 .topbar-page-title h1 {
@@ -29,6 +41,7 @@
   font-family: "Outfit", sans-serif;
   font-size: 21px;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .topbar-page-title p {
@@ -38,6 +51,7 @@
 }
 
 .topbar-actions {
+  flex-shrink: 0;
   gap: 15px;
 }
 
@@ -137,6 +151,14 @@
   display: none;
 }
 
+.topbar-icon-button:focus-visible,
+.topbar-profile:focus-visible,
+.topbar-menu-button:focus-visible,
+.topbar-mobile-search:focus-visible {
+  outline: 2px solid #15966d;
+  outline-offset: 3px;
+}
+
 @media (max-width: 850px) {
   .bioverse-topbar {
     min-height: 68px;
@@ -150,6 +172,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     border: 1px solid #e5ece8;
     border-radius: 9px;
     background: #ffffff;
@@ -181,6 +204,7 @@
   }
 
   .topbar-mobile-search-form button {
+    flex-shrink: 0;
     padding: 9px 13px;
     border: none;
     border-radius: 7px;
@@ -226,5 +250,11 @@
   .topbar-avatar {
     width: 34px;
     height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-icon-button {
+    transition: none;
   }
 }
