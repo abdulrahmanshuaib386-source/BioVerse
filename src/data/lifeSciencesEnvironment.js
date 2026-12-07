@@ -1,5 +1,3 @@
-
-
 import { createCourse, COURSE_LEVELS } from "./courseStructure.js";
 
 export const environmentDisciplines = [
@@ -224,7 +222,8 @@ export const environmentDisciplines = [
       },
     ],
   },
-];  {
+
+  {
     id: "marine-biology",
     name: "Marine Biology",
     description:
@@ -242,8 +241,8 @@ export const environmentDisciplines = [
           "Marine Habitats and Ecosystems",
           "Physical and Chemical Properties of Seawater",
           "Marine Biodiversity",
-          "Marine Food Chains and Food Webs"
-        ]
+          "Marine Food Chains and Food Webs",
+        ],
       },
       {
         id: "marine-biology-100",
@@ -256,8 +255,8 @@ export const environmentDisciplines = [
           "Marine Algae and Seagrasses",
           "Marine Invertebrates",
           "Marine Vertebrates",
-          "Adaptations to Marine Environments"
-        ]
+          "Adaptations to Marine Environments",
+        ],
       },
       {
         id: "marine-biology-200",
@@ -270,8 +269,8 @@ export const environmentDisciplines = [
           "Plankton Biology",
           "Coral Reef Biology",
           "Estuarine Biology",
-          "Marine Population Ecology"
-        ]
+          "Marine Population Ecology",
+        ],
       },
       {
         id: "marine-biology-300",
@@ -284,8 +283,8 @@ export const environmentDisciplines = [
           "Marine Reproductive Biology",
           "Marine Behaviour",
           "Marine Symbiosis",
-          "Marine Conservation Biology"
-        ]
+          "Marine Conservation Biology",
+        ],
       },
       {
         id: "marine-biology-400",
@@ -298,8 +297,8 @@ export const environmentDisciplines = [
           "Marine Pollution and Toxicology",
           "Climate Change and Ocean Biology",
           "Marine Biotechnology",
-          "Marine Research Methods"
-        ]
+          "Marine Research Methods",
+        ],
       },
       {
         id: "marine-biology-postgraduate",
@@ -312,8 +311,8 @@ export const environmentDisciplines = [
           "Ocean Change and Biological Responses",
           "Advanced Marine Conservation",
           "Marine Genomics",
-          "Quantitative Marine Ecology"
-        ]
+          "Quantitative Marine Ecology",
+        ],
       },
       {
         id: "marine-biology-research",
@@ -326,11 +325,12 @@ export const environmentDisciplines = [
           "Marine Laboratory Techniques",
           "Marine Biodiversity Assessment",
           "Marine Data Analysis",
-          "Scientific Writing and Publication"
-        ]
-      }
-    ]
+          "Scientific Writing and Publication",
+        ],
+      },
+    ],
   },
+
   {
     id: "evolutionary-biology",
     name: "Evolutionary Biology",
@@ -349,8 +349,8 @@ export const environmentDisciplines = [
           "Evidence for Evolution",
           "Variation and Heredity",
           "Natural Selection",
-          "Adaptation and Survival"
-        ]
+          "Adaptation and Survival",
+        ],
       },
       {
         id: "evolutionary-biology-100",
@@ -363,8 +363,8 @@ export const environmentDisciplines = [
           "Mutation and Genetic Variation",
           "Basic Population Genetics",
           "Evolutionary Evidence",
-          "Introduction to Phylogeny"
-        ]
+          "Introduction to Phylogeny",
+        ],
       },
       {
         id: "evolutionary-biology-200",
@@ -377,8 +377,8 @@ export const environmentDisciplines = [
           "Genetic Drift",
           "Gene Flow",
           "Natural Selection Models",
-          "Population Differentiation"
-        ]
+          "Population Differentiation",
+        ],
       },
       {
         id: "evolutionary-biology-300",
@@ -391,8 +391,8 @@ export const environmentDisciplines = [
           "Coevolution",
           "Sexual Selection",
           "Evolutionary Developmental Biology",
-          "Macroevolution"
-        ]
+          "Macroevolution",
+        ],
       },
       {
         id: "evolutionary-biology-400",
@@ -405,8 +405,8 @@ export const environmentDisciplines = [
           "Human Evolution",
           "Evolution of Behaviour",
           "Evolutionary Ecology",
-          "Applied Evolutionary Biology"
-        ]
+          "Applied Evolutionary Biology",
+        ],
       },
       {
         id: "evolutionary-biology-postgraduate",
@@ -419,8 +419,8 @@ export const environmentDisciplines = [
           "Comparative Evolutionary Analysis",
           "Molecular Phylogenetics",
           "Evolutionary Modelling",
-          "Contemporary Evolutionary Theory"
-        ]
+          "Contemporary Evolutionary Theory",
+        ],
       },
       {
         id: "evolutionary-biology-research",
@@ -433,11 +433,13 @@ export const environmentDisciplines = [
           "Genomic Data Analysis",
           "Experimental Evolution",
           "Evolutionary Statistics",
-          "Research Publication and Scientific Communication"
-        ]
-      }
-    ]
-  },  {
+          "Research Publication and Scientific Communication",
+        ],
+      },
+    ],
+  },
+
+  {
     id: "developmental-biology",
     name: "Developmental Biology",
     description:
@@ -454,8 +456,8 @@ export const environmentDisciplines = [
           "Fertilisation",
           "Embryonic Development",
           "Growth and Morphogenesis",
-          "Basic Developmental Genetics"
-        ]
+          "Basic Developmental Genetics",
+        ],
       },
       {
         id: "developmental-biology-100",
@@ -467,8 +469,8 @@ export const environmentDisciplines = [
           "Fertilisation and Cleavage",
           "Gastrulation",
           "Germ Layers",
-          "Early Embryonic Development"
-        ]
+          "Early Embryonic Development",
+        ],
       },
       {
         id: "developmental-biology-200",
@@ -480,8 +482,8 @@ export const environmentDisciplines = [
           "Organogenesis",
           "Developmental Signalling",
           "Stem Cell Biology",
-          "Plant Development"
-        ]
+          "Plant Development",
+        ],
       },
       {
         id: "developmental-biology-300",
@@ -493,8 +495,8 @@ export const environmentDisciplines = [
           "Developmental Pattern Formation",
           "Neural Development",
           "Regeneration and Repair",
-          "Developmental Abnormalities"
-        ]
+          "Developmental Abnormalities",
+        ],
       },
       {
         id: "developmental-biology-400",
@@ -506,8 +508,8 @@ export const environmentDisciplines = [
           "Developmental Genetics",
           "Stem Cell Applications",
           "Experimental Developmental Biology",
-          "Developmental Research Techniques"
-        ]
+          "Developmental Research Techniques",
+        ],
       },
       {
         id: "developmental-biology-postgraduate",
@@ -519,8 +521,8 @@ export const environmentDisciplines = [
           "Developmental Epigenetics",
           "Stem Cell Regulation",
           "Comparative Development",
-          "Advanced Imaging Techniques"
-        ]
+          "Advanced Imaging Techniques",
+        ],
       },
       {
         id: "developmental-biology-research",
@@ -532,11 +534,12 @@ export const environmentDisciplines = [
           "Cell and Tissue Imaging",
           "Molecular Developmental Analysis",
           "Experimental Models",
-          "Scientific Writing and Publication"
-        ]
-      }
-    ]
+          "Scientific Writing and Publication",
+        ],
+      },
+    ],
   },
+
   {
     id: "mycology",
     name: "Mycology",
@@ -554,8 +557,8 @@ export const environmentDisciplines = [
           "Fungal Cell Structure",
           "Fungal Nutrition",
           "Fungal Reproduction",
-          "Importance of Fungi"
-        ]
+          "Importance of Fungi",
+        ],
       },
       {
         id: "mycology-100",
@@ -567,8 +570,8 @@ export const environmentDisciplines = [
           "Fungal Taxonomy",
           "Yeasts and Moulds",
           "Fungal Growth and Nutrition",
-          "Introduction to Fungal Ecology"
-        ]
+          "Introduction to Fungal Ecology",
+        ],
       },
       {
         id: "mycology-200",
@@ -580,8 +583,8 @@ export const environmentDisciplines = [
           "Fungal Reproductive Structures",
           "Fungal Life Cycles",
           "Fungal-Plant Interactions",
-          "Fungal- Animal Interactions"
-        ]
+          "Fungal- Animal Interactions",
+        ],
       },
       {
         id: "mycology-300",
@@ -593,8 +596,8 @@ export const environmentDisciplines = [
           "Agricultural Mycology",
           "Fungal Pathogenicity",
           "Mycotoxins",
-          "Fungal Identification"
-        ]
+          "Fungal Identification",
+        ],
       },
       {
         id: "mycology-400",
@@ -606,8 +609,8 @@ export const environmentDisciplines = [
           "Fungal Biotechnology",
           "Fungal Disease Management",
           "Environmental Mycology",
-          "Mycology Research Methods"
-        ]
+          "Mycology Research Methods",
+        ],
       },
       {
         id: "mycology-postgraduate",
@@ -619,8 +622,8 @@ export const environmentDisciplines = [
           "Fungal Systematics",
           "Host-Pathogen Interactions",
           "Fungal Biotechnology Applications",
-          "Advanced Mycological Research"
-        ]
+          "Advanced Mycological Research",
+        ],
       },
       {
         id: "mycology-research",
@@ -632,22 +635,27 @@ export const environmentDisciplines = [
           "Microscopic Identification",
           "Molecular Identification",
           "Fungal Data Analysis",
-          "Research Writing and Publication"
-        ]
-      }
-    ]
-  }
+          "Research Writing and Publication",
+        ],
+      },
+    ],
+  },
 ];
 
 export const environmentDisciplineCount = environmentDisciplines.length;
 
 export function getEnvironmentDiscipline(id) {
-  return environmentDisciplines.find((discipline) => discipline.id === id) || null;
+  return (
+    environmentDisciplines.find((discipline) => discipline.id === id) || null
+  );
 }
 
 export function getEnvironmentCourses(id) {
   return getEnvironmentDiscipline(id)?.courses || [];
 }
 
-export function getEnvironmentCoursesByLevel(id, level) {
-  return getEnvironmentC
+exportfunction getEnvironmentCoursesByLevel(id, level) {
+  return getEnvironmentCourses(id).filter(
+    (course) => course.level === level
+  );
+}
