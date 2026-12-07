@@ -223,7 +223,7 @@ export const appliedDisciplines = [
       },
     ],
   },
-];  {
+{
     id: "biomedical-science",
     name: "Biomedical Science",
     description:
